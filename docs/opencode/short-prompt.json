@@ -1,0 +1,21 @@
+{
+  "backend": "fpga",
+  "model": "qwen3-0.6b",
+  "prompt_tokens": 32,
+  "output_tokens": 21,
+  "cycles": 239741670,
+  "prefill_s": 1.009258,
+  "decode_steps": 21,
+  "decode_s": 1.600786,
+  "prompt": "Answer directly and concisely.\nWhat is the largest unsigned value in an 8-bit register?",
+  "answer": "The largest unsigned value in an 8-bit register is $2^7 = 127$.",
+  "profile_list": [
+    "qwen3-0.6b",
+    "qwen3.5-0.8b",
+    "gemma-3-270m-it",
+    "gemma-3-1b-it",
+    "qwen3-0.6b-code",
+    "qwen3-0.6b-1k"
+  ],
+  "output_limit": 96
+}

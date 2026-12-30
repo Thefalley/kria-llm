@@ -4,6 +4,20 @@ Run a text model from OpenCode over a local Ethernet connection, then check whet
 
 **[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Portable slides in Spanish](Kria-KV260-v1.2.html)**
 
+## Select the FPGA model in OpenCode
+
+With the [board worker and host client](SETUP.md) running, type `/models`, highlight **Kria — Qwen3 0.6B** and press **Enter**. In the captured session, the dot marks the previous selection, Gemma 3 1B IT. The orange bar shows the next selection. The connected board reported six profiles with openTARS loaded.
+
+<img src="docs/opencode/models.png" width="660" alt="OpenCode model picker with Kria — Qwen3 0.6B highlighted among six KV260 profiles">
+
+We then asked for the largest unsigned value in an 8-bit register. OpenCode displayed **255** in **4.8 s**. The [board record for this request](docs/opencode/format-hint.json) shows **232,293,049 FPGA cycles**, including prefill and generation.
+
+![OpenCode displays the question, Qwen3's answer of 255 and its elapsed time](docs/opencode/answer.png)
+
+The images are cropped terminal frames rendered from an OpenCode 1.19.6 session. In [a separate run without the formatting instruction](docs/opencode/short-prompt.json), the same model answered 127. Hardware counters show where computation happened. The answer still needs an independent check.
+
+## What runs on the FPGA?
+
 ![Request path from OpenCode to the KV260 and the division of work between Arm and the two FPGA designs](kria/conferencia/kria-architecture.svg)
 
 The KV260 has a K26 system-on-module with four Cortex-A53 cores and 4 GB of shared DDR4. One FPGA design is active at a time. Arm runs the generation loop in both. The OpenCode bridge supports text chat and streaming. It disables agent tools and rejects missing hardware in board mode.
