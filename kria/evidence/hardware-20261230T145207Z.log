@@ -1,0 +1,334 @@
+20261230T145207Z Linux-6.8.0-1047-xilinx-aarch64-with-glibc2.39 openTARS 974f5aac94c1e85b42a1da3a18dca2bc16d1ef7f
+bash run.sh qwen3 selftest
+tars_kv260: Loaded with slot_handle 0
+bitstream loaded
+TARS-mini: {'R': 8, 'C': 2, 'VG': 1, 'page_bits': 21, 'mem_mb': 4096, 'version': 197888}
+1. hardware path (random programs vs the golden model)
+  case0   status ok  (False, E_VERSION, op 1) memory ok  2408 cycles
+  case1   status ok  (True, OK, op 8) memory ok  21413 cycles
+  case2   status ok  (True, OK, op 8) memory ok  13715 cycles
+  case3   status ok  (False, E_CRC, op 7) memory ok  13527 cycles
+  case4   status ok  (False, E_ALIGN, op 7) memory ok  8441 cycles
+  case5   status ok  (False, E_FIELD, op 3) memory ok  11170 cycles
+  case6   status ok  (False, E_FIELD, op 1) memory ok  6214 cycles
+  case7   status ok  (True, OK, op 8) memory ok  17804 cycles
+  case8   status ok  (True, OK, op 8) memory ok  16699 cycles
+  case9   status ok  (False, E_FIELD, op 1) memory ok  1331 cycles
+  case10  status ok  (False, E_FIELD, op 0) memory ok  234 cycles
+  case11  status ok  (True, OK, op 8) memory ok  16503 cycles
+  case12  status ok  (False, E_CRC, op 0) memory ok  205 cycles
+  case13  status ok  (True, OK, op 8) memory ok  13860 cycles
+  case14  status ok  (True, OK, op 8) memory ok  15198 cycles
+  case15  status ok  (True, OK, op 8) memory ok  18555 cycles
+  case16  status ok  (False, E_CRC, op 0) memory ok  228 cycles
+  case17  status ok  (True, OK, op 8) memory ok  18355 cycles
+  case18  status ok  (True, OK, op 8) memory ok  10758 cycles
+  case19  status ok  (True, OK, op 8) memory ok  13577 cycles
+  case20  status ok  (False, E_OPCODE, op 0) memory ok  202 cycles
+  case21  status ok  (False, E_OPCODE, op 7) memory ok  10527 cycles
+  case22  status ok  (True, OK, op 8) memory ok  9813 cycles
+  case23  status ok  (False, E_CRC, op 4) memory ok  7185 cycles
+   PASS
+2. Qwen3-0.6B (logits vs the golden model, bit for bit)
+
+  loading weights 64 / 663 MiB
+  loading weights 128 / 663 MiB
+  loading weights 192 / 663 MiB
+  loading weights 256 / 663 MiB
+  loading weights 320 / 663 MiB
+  loading weights 384 / 663 MiB
+  loading weights 448 / 663 MiB
+  loading weights 512 / 663 MiB
+  loading weights 576 / 663 MiB
+  loading weights 640 / 663 MiB
+  loading weights 663 / 663 MiB
+  ready in 30 s (663 MiB image, 256 positions, prefill chunks [4])
+  plain prompt (5 tokens, chunked prefill): ->  12095 bit-exact  0.18 s at 100 MHz
+  plain pos   5: token  12095: ->     11 bit-exact  0.06 s at 100 MHz
+  plain pos   6: token     11: ->    323 bit-exact  0.07 s at 100 MHz
+  plain pos   7: token    323: ->    279 bit-exact  0.06 s at 100 MHz
+  plain pos   8: token    279: ->   6722 bit-exact  0.06 s at 100 MHz
+  plain pos   9: token   6722: ->    315 bit-exact  0.06 s at 100 MHz
+  plain pos  10: token    315: ->  15344 bit-exact  0.06 s at 100 MHz
+  plain pos  11: token  15344: ->    374 bit-exact  0.07 s at 100 MHz
+  plain: 12 positions in 0.8 s; expected output ' Paris, and the capital of Italy is'
+  last step: rd_beats 4912990, wr_beats 559315, bursts 781645, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 10182, cycles 6513142, rd_occupancy 368575470, rd_latency 75.0
+  chat prompt (20 tokens, chunked prefill): ->    785 bit-exact  0.58 s at 100 MHz
+  chat pos  20: token    785: ->   8513 bit-exact  0.07 s at 100 MHz
+  chat pos  21: token   8513: ->   9736 bit-exact  0.07 s at 100 MHz
+  chat pos  22: token   9736: ->    315 bit-exact  0.07 s at 100 MHz
+  chat pos  23: token    315: ->   5616 bit-exact  0.07 s at 100 MHz
+  chat pos  24: token   5616: ->    374 bit-exact  0.07 s at 100 MHz
+  chat pos  25: token    374: ->    264 bit-exact  0.07 s at 100 MHz
+  chat pos  26: token    264: ->  77756 bit-exact  0.07 s at 100 MHz
+  chat pos  27: token  77756: ->   5944 bit-exact  0.07 s at 100 MHz
+  chat pos  28: token   5944: ->    429 bit-exact  0.07 s at 100 MHz
+  chat pos  29: token    429: ->   7735 bit-exact  0.07 s at 100 MHz
+  chat pos  30: token   7735: ->   4756 bit-exact  0.07 s at 100 MHz
+  chat: 31 positions in 3.8 s; expected output 'The Great Wall of China is a monumental structure that symbolizes'
+  last step: rd_beats 4981989, wr_beats 561931, bursts 828911, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 75866, cycles 6831133, rd_occupancy 390084562, rd_latency 78.3
+   PASS
+ALL PASS
+bash run.sh qwen3 selftest --per-token
+tars_kv260: Loaded with slot_handle 0
+bitstream loaded
+TARS-mini: {'R': 8, 'C': 2, 'VG': 1, 'page_bits': 21, 'mem_mb': 4096, 'version': 197888}
+1. hardware path (random programs vs the golden model)
+  case0   status ok  (False, E_VERSION, op 1) memory ok  2380 cycles
+  case1   status ok  (True, OK, op 8) memory ok  21334 cycles
+  case2   status ok  (True, OK, op 8) memory ok  13666 cycles
+  case3   status ok  (False, E_CRC, op 7) memory ok  13533 cycles
+  case4   status ok  (False, E_ALIGN, op 7) memory ok  8425 cycles
+  case5   status ok  (False, E_FIELD, op 3) memory ok  11147 cycles
+  case6   status ok  (False, E_FIELD, op 1) memory ok  6218 cycles
+  case7   status ok  (True, OK, op 8) memory ok  17633 cycles
+  case8   status ok  (True, OK, op 8) memory ok  16669 cycles
+  case9   status ok  (False, E_FIELD, op 1) memory ok  1346 cycles
+  case10  status ok  (False, E_FIELD, op 0) memory ok  204 cycles
+  case11  status ok  (True, OK, op 8) memory ok  16352 cycles
+  case12  status ok  (False, E_CRC, op 0) memory ok  203 cycles
+  case13  status ok  (True, OK, op 8) memory ok  13739 cycles
+  case14  status ok  (True, OK, op 8) memory ok  15138 cycles
+  case15  status ok  (True, OK, op 8) memory ok  18494 cycles
+  case16  status ok  (False, E_CRC, op 0) memory ok  206 cycles
+  case17  status ok  (True, OK, op 8) memory ok  18358 cycles
+  case18  status ok  (True, OK, op 8) memory ok  10845 cycles
+  case19  status ok  (True, OK, op 8) memory ok  13646 cycles
+  case20  status ok  (False, E_OPCODE, op 0) memory ok  204 cycles
+  case21  status ok  (False, E_OPCODE, op 7) memory ok  10527 cycles
+  case22  status ok  (True, OK, op 8) memory ok  9770 cycles
+  case23  status ok  (False, E_CRC, op 4) memory ok  7163 cycles
+   PASS
+2. Qwen3-0.6B (logits vs the golden model, bit for bit)
+
+  loading weights 64 / 663 MiB
+  loading weights 128 / 663 MiB
+  loading weights 192 / 663 MiB
+  loading weights 256 / 663 MiB
+  loading weights 320 / 663 MiB
+  loading weights 384 / 663 MiB
+  loading weights 448 / 663 MiB
+  loading weights 512 / 663 MiB
+  loading weights 576 / 663 MiB
+  loading weights 640 / 663 MiB
+  loading weights 663 / 663 MiB
+  ready in 29 s (663 MiB image, 256 positions, prefill chunks [4])
+  plain pos   0: token    785: ->   1479 bit-exact  0.06 s at 100 MHz
+  plain pos   1: token   6722: ->    315 bit-exact  0.06 s at 100 MHz
+  plain pos   2: token    315: ->    279 bit-exact  0.06 s at 100 MHz
+  plain pos   3: token   9625: ->    374 bit-exact  0.06 s at 100 MHz
+  plain pos   4: token    374: ->  12095 bit-exact  0.06 s at 100 MHz
+  plain pos   5: token  12095: ->     11 bit-exact  0.06 s at 100 MHz
+  plain pos   6: token     11: ->    323 bit-exact  0.06 s at 100 MHz
+  plain pos   7: token    323: ->    279 bit-exact  0.06 s at 100 MHz
+  plain pos   8: token    279: ->   6722 bit-exact  0.06 s at 100 MHz
+  plain pos   9: token   6722: ->    315 bit-exact  0.06 s at 100 MHz
+  plain pos  10: token    315: ->  15344 bit-exact  0.06 s at 100 MHz
+  plain pos  11: token  15344: ->    374 bit-exact  0.06 s at 100 MHz
+  plain: 12 positions in 0.9 s; expected output ' Paris, and the capital of Italy is'
+  last step: rd_beats 4912778, wr_beats 559309, bursts 779758, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 9860, cycles 6475973, rd_occupancy 364958603, rd_latency 74.3
+  chat pos   0: token 151644: ->   1479 bit-exact  0.06 s at 100 MHz
+  chat pos   1: token    872: ->    198 bit-exact  0.06 s at 100 MHz
+  chat pos   2: token    198: ->  12555 bit-exact  0.06 s at 100 MHz
+  chat pos   3: token   7985: ->    264 bit-exact  0.06 s at 100 MHz
+  chat pos   4: token    825: ->  14311 bit-exact  0.06 s at 100 MHz
+  chat pos   5: token  11652: ->    429 bit-exact  0.06 s at 100 MHz
+  chat pos   6: token    911: ->    279 bit-exact  0.06 s at 100 MHz
+  chat pos   7: token    279: ->  12650 bit-exact  0.06 s at 100 MHz
+  chat pos   8: token   8513: ->   9736 bit-exact  0.06 s at 100 MHz
+  chat pos   9: token   9736: ->    315 bit-exact  0.06 s at 100 MHz
+  chat pos  10: token     13: ->    576 bit-exact  0.06 s at 100 MHz
+  chat pos  11: token 151645: ->    198 bit-exact  0.06 s at 100 MHz
+  chat pos  12: token    198: -> 151644 bit-exact  0.06 s at 100 MHz
+  chat pos  13: token 151644: ->    198 bit-exact  0.06 s at 100 MHz
+  chat pos  14: token  77091: ->  18982 bit-exact  0.06 s at 100 MHz
+  chat pos  15: token    198: -> 151667 bit-exact  0.06 s at 100 MHz
+  chat pos  16: token 151667: ->    198 bit-exact  0.07 s at 100 MHz
+  chat pos  17: token    271: -> 151668 bit-exact  0.07 s at 100 MHz
+  chat pos  18: token 151668: ->    271 bit-exact  0.07 s at 100 MHz
+  chat pos  19: token    271: ->    785 bit-exact  0.07 s at 100 MHz
+  chat pos  20: token    785: ->   8513 bit-exact  0.07 s at 100 MHz
+  chat pos  21: token   8513: ->   9736 bit-exact  0.07 s at 100 MHz
+  chat pos  22: token   9736: ->    315 bit-exact  0.07 s at 100 MHz
+  chat pos  23: token    315: ->   5616 bit-exact  0.07 s at 100 MHz
+  chat pos  24: token   5616: ->    374 bit-exact  0.07 s at 100 MHz
+  chat pos  25: token    374: ->    264 bit-exact  0.07 s at 100 MHz
+  chat pos  26: token    264: ->  77756 bit-exact  0.07 s at 100 MHz
+  chat pos  27: token  77756: ->   5944 bit-exact  0.07 s at 100 MHz
+  chat pos  28: token   5944: ->    429 bit-exact  0.07 s at 100 MHz
+  chat pos  29: token    429: ->   7735 bit-exact  0.07 s at 100 MHz
+  chat pos  30: token   7735: ->   4756 bit-exact  0.07 s at 100 MHz
+  chat: 31 positions in 2.4 s; expected output 'The Great Wall of China is a monumental structure that symbolizes'
+  last step: rd_beats 4981975, wr_beats 561929, bursts 821582, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 75105, cycles 6678024, rd_occupancy 376557092, rd_latency 75.6
+   PASS
+ALL PASS
+bash run.sh qwen3.5 selftest
+tars_kv260: Loaded with slot_handle 0
+bitstream loaded
+TARS-mini: {'R': 8, 'C': 2, 'VG': 1, 'page_bits': 21, 'mem_mb': 4096, 'version': 197888}
+1. hardware path (random programs vs the golden model)
+  case0   status ok  (False, E_VERSION, op 1) memory ok  2376 cycles
+  case1   status ok  (True, OK, op 8) memory ok  21404 cycles
+  case2   status ok  (True, OK, op 8) memory ok  13647 cycles
+  case3   status ok  (False, E_CRC, op 7) memory ok  13558 cycles
+  case4   status ok  (False, E_ALIGN, op 7) memory ok  8442 cycles
+  case5   status ok  (False, E_FIELD, op 3) memory ok  11175 cycles
+  case6   status ok  (False, E_FIELD, op 1) memory ok  6244 cycles
+  case7   status ok  (True, OK, op 8) memory ok  17690 cycles
+  case8   status ok  (True, OK, op 8) memory ok  16751 cycles
+  case9   status ok  (False, E_FIELD, op 1) memory ok  1346 cycles
+  case10  status ok  (False, E_FIELD, op 0) memory ok  204 cycles
+  case11  status ok  (True, OK, op 8) memory ok  16419 cycles
+  case12  status ok  (False, E_CRC, op 0) memory ok  203 cycles
+  case13  status ok  (True, OK, op 8) memory ok  13778 cycles
+  case14  status ok  (True, OK, op 8) memory ok  15161 cycles
+  case15  status ok  (True, OK, op 8) memory ok  18502 cycles
+  case16  status ok  (False, E_CRC, op 0) memory ok  204 cycles
+  case17  status ok  (True, OK, op 8) memory ok  18359 cycles
+  case18  status ok  (True, OK, op 8) memory ok  10767 cycles
+  case19  status ok  (True, OK, op 8) memory ok  13630 cycles
+  case20  status ok  (False, E_OPCODE, op 0) memory ok  202 cycles
+  case21  status ok  (False, E_OPCODE, op 7) memory ok  10516 cycles
+  case22  status ok  (True, OK, op 8) memory ok  9757 cycles
+  case23  status ok  (False, E_CRC, op 4) memory ok  7176 cycles
+   PASS
+2. Qwen3.5-0.8B (logits vs the golden model, bit for bit)
+
+  loading weights 64 / 887 MiB
+  loading weights 128 / 887 MiB
+  loading weights 192 / 887 MiB
+  loading weights 256 / 887 MiB
+  loading weights 320 / 887 MiB
+  loading weights 384 / 887 MiB
+  loading weights 448 / 887 MiB
+  loading weights 512 / 887 MiB
+  loading weights 576 / 887 MiB
+  loading weights 640 / 887 MiB
+  loading weights 704 / 887 MiB
+  loading weights 768 / 887 MiB
+  loading weights 832 / 887 MiB
+  loading weights 887 / 887 MiB
+  ready in 39 s (887 MiB image, 256 positions, prefill chunks [4])
+  plain prompt (5 tokens, chunked prefill): ->  11751 bit-exact  0.49 s at 100 MHz
+  plain pos   5: token  11751: ->     13 bit-exact  0.13 s at 100 MHz
+  plain pos   6: token     13: ->    198 bit-exact  0.13 s at 100 MHz
+  plain pos   7: token    198: ->    760 bit-exact  0.13 s at 100 MHz
+  plain pos   8: token    760: ->   6511 bit-exact  0.13 s at 100 MHz
+  plain pos   9: token   6511: ->    314 bit-exact  0.13 s at 100 MHz
+  plain pos  10: token    314: ->   9338 bit-exact  0.13 s at 100 MHz
+  plain pos  11: token   9338: ->    369 bit-exact  0.13 s at 100 MHz
+  plain: 12 positions in 1.7 s; expected output ' Paris.\nThe capital of France is'
+  last step: rd_beats 7123254, wr_beats 1971353, bursts 1442668, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 8010, cycles 13049017, rd_occupancy 497393341, rd_latency 69.8
+  chat prompt (20 tokens, chunked prefill): ->    760 bit-exact  1.77 s at 100 MHz
+  chat pos  20: token    760: ->   8252 bit-exact  0.13 s at 100 MHz
+  chat pos  21: token   8252: ->   9447 bit-exact  0.13 s at 100 MHz
+  chat pos  22: token   9447: ->  16545 bit-exact  0.13 s at 100 MHz
+  chat pos  23: token  16545: ->    430 bit-exact  0.13 s at 100 MHz
+  chat pos  24: token    430: ->    264 bit-exact  0.13 s at 100 MHz
+  chat pos  25: token    264: ->  75098 bit-exact  0.13 s at 100 MHz
+  chat pos  26: token  75098: ->  58170 bit-exact  0.13 s at 100 MHz
+  chat pos  27: token  58170: ->    310 bit-exact  0.13 s at 100 MHz
+  chat pos  28: token    310: ->   3611 bit-exact  0.13 s at 100 MHz
+  chat pos  29: token   3611: ->   6537 bit-exact  0.13 s at 100 MHz
+  chat pos  30: token   6537: ->  86409 bit-exact  0.13 s at 100 MHz
+  chat: 31 positions in 3.7 s; expected output 'The Great Wall serves as a monumental testament to human ingenuity'
+  last step: rd_beats 7135650, wr_beats 1971635, bursts 1448002, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 12705, cycles 13076044, rd_occupancy 498289758, rd_latency 69.8
+   PASS
+ALL PASS
+bash run.sh qwen3.5 selftest --per-token
+tars_kv260: Loaded with slot_handle 0
+bitstream loaded
+TARS-mini: {'R': 8, 'C': 2, 'VG': 1, 'page_bits': 21, 'mem_mb': 4096, 'version': 197888}
+1. hardware path (random programs vs the golden model)
+  case0   status ok  (False, E_VERSION, op 1) memory ok  2379 cycles
+  case1   status ok  (True, OK, op 8) memory ok  21400 cycles
+  case2   status ok  (True, OK, op 8) memory ok  13680 cycles
+  case3   status ok  (False, E_CRC, op 7) memory ok  13553 cycles
+  case4   status ok  (False, E_ALIGN, op 7) memory ok  8411 cycles
+  case5   status ok  (False, E_FIELD, op 3) memory ok  11203 cycles
+  case6   status ok  (False, E_FIELD, op 1) memory ok  6200 cycles
+  case7   status ok  (True, OK, op 8) memory ok  17755 cycles
+  case8   status ok  (True, OK, op 8) memory ok  16664 cycles
+  case9   status ok  (False, E_FIELD, op 1) memory ok  1311 cycles
+  case10  status ok  (False, E_FIELD, op 0) memory ok  203 cycles
+  case11  status ok  (True, OK, op 8) memory ok  16338 cycles
+  case12  status ok  (False, E_CRC, op 0) memory ok  219 cycles
+  case13  status ok  (True, OK, op 8) memory ok  13689 cycles
+  case14  status ok  (True, OK, op 8) memory ok  15179 cycles
+  case15  status ok  (True, OK, op 8) memory ok  18417 cycles
+  case16  status ok  (False, E_CRC, op 0) memory ok  203 cycles
+  case17  status ok  (True, OK, op 8) memory ok  18424 cycles
+  case18  status ok  (True, OK, op 8) memory ok  10661 cycles
+  case19  status ok  (True, OK, op 8) memory ok  13680 cycles
+  case20  status ok  (False, E_OPCODE, op 0) memory ok  204 cycles
+  case21  status ok  (False, E_OPCODE, op 7) memory ok  10577 cycles
+  case22  status ok  (True, OK, op 8) memory ok  9773 cycles
+  case23  status ok  (False, E_CRC, op 4) memory ok  7153 cycles
+   PASS
+2. Qwen3.5-0.8B (logits vs the golden model, bit for bit)
+
+  loading weights 64 / 887 MiB
+  loading weights 128 / 887 MiB
+  loading weights 192 / 887 MiB
+  loading weights 256 / 887 MiB
+  loading weights 320 / 887 MiB
+  loading weights 384 / 887 MiB
+  loading weights 448 / 887 MiB
+  loading weights 512 / 887 MiB
+  loading weights 576 / 887 MiB
+  loading weights 640 / 887 MiB
+  loading weights 704 / 887 MiB
+  loading weights 768 / 887 MiB
+  loading weights 832 / 887 MiB
+  loading weights 887 / 887 MiB
+  ready in 41 s (887 MiB image, 256 positions, prefill chunks [4])
+  plain pos   0: token    760: ->   2614 bit-exact  0.13 s at 100 MHz
+  plain pos   1: token   6511: ->    314 bit-exact  0.13 s at 100 MHz
+  plain pos   2: token    314: ->    279 bit-exact  0.13 s at 100 MHz
+  plain pos   3: token   9338: ->    369 bit-exact  0.13 s at 100 MHz
+  plain pos   4: token    369: ->  11751 bit-exact  0.13 s at 100 MHz
+  plain pos   5: token  11751: ->     13 bit-exact  0.13 s at 100 MHz
+  plain pos   6: token     13: ->    198 bit-exact  0.13 s at 100 MHz
+  plain pos   7: token    198: ->    760 bit-exact  0.13 s at 100 MHz
+  plain pos   8: token    760: ->   6511 bit-exact  0.13 s at 100 MHz
+  plain pos   9: token   6511: ->    314 bit-exact  0.13 s at 100 MHz
+  plain pos  10: token    314: ->   9338 bit-exact  0.13 s at 100 MHz
+  plain pos  11: token   9338: ->    369 bit-exact  0.13 s at 100 MHz
+  plain: 12 positions in 1.9 s; expected output ' Paris.\nThe capital of France is'
+  last step: rd_beats 7123233, wr_beats 1971349, bursts 1442603, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 8089, cycles 13047561, rd_occupancy 497210197, rd_latency 69.8
+  chat pos   0: token 248045: ->    846 bit-exact  0.13 s at 100 MHz
+  chat pos   1: token    846: ->    198 bit-exact  0.13 s at 100 MHz
+  chat pos   2: token    198: ->   3710 bit-exact  0.13 s at 100 MHz
+  chat pos   3: token   7734: ->    264 bit-exact  0.13 s at 100 MHz
+  chat pos   4: token    799: ->  11316 bit-exact  0.13 s at 100 MHz
+  chat pos   5: token  11316: -> 248046 bit-exact  0.13 s at 100 MHz
+  chat pos   6: token    883: ->    279 bit-exact  0.13 s at 100 MHz
+  chat pos   7: token    279: ->   2614 bit-exact  0.13 s at 100 MHz
+  chat pos   8: token   8252: ->   9447 bit-exact  0.13 s at 100 MHz
+  chat pos   9: token   9447: ->    314 bit-exact  0.13 s at 100 MHz
+  chat pos  10: token     13: -> 248046 bit-exact  0.13 s at 100 MHz
+  chat pos  11: token 248046: ->    198 bit-exact  0.13 s at 100 MHz
+  chat pos  12: token    198: -> 248045 bit-exact  0.13 s at 100 MHz
+  chat pos  13: token 248045: ->  74455 bit-exact  0.13 s at 100 MHz
+  chat pos  14: token  74455: ->    198 bit-exact  0.13 s at 100 MHz
+  chat pos  15: token    198: -> 248068 bit-exact  0.13 s at 100 MHz
+  chat pos  16: token 248068: ->    271 bit-exact  0.13 s at 100 MHz
+  chat pos  17: token    271: -> 248069 bit-exact  0.13 s at 100 MHz
+  chat pos  18: token 248069: ->    271 bit-exact  0.13 s at 100 MHz
+  chat pos  19: token    271: ->    760 bit-exact  0.13 s at 100 MHz
+  chat pos  20: token    760: ->   8252 bit-exact  0.13 s at 100 MHz
+  chat pos  21: token   8252: ->   9447 bit-exact  0.13 s at 100 MHz
+  chat pos  22: token   9447: ->  16545 bit-exact  0.13 s at 100 MHz
+  chat pos  23: token  16545: ->    430 bit-exact  0.13 s at 100 MHz
+  chat pos  24: token    430: ->    264 bit-exact  0.13 s at 100 MHz
+  chat pos  25: token    264: ->  75098 bit-exact  0.13 s at 100 MHz
+  chat pos  26: token  75098: ->  58170 bit-exact  0.13 s at 100 MHz
+  chat pos  27: token  58170: ->    310 bit-exact  0.13 s at 100 MHz
+  chat pos  28: token    310: ->   3611 bit-exact  0.13 s at 100 MHz
+  chat pos  29: token   3611: ->   6537 bit-exact  0.13 s at 100 MHz
+  chat pos  30: token   6537: ->  86409 bit-exact  0.13 s at 100 MHz
+  chat: 31 positions in 4.7 s; expected output 'The Great Wall serves as a monumental testament to human ingenuity'
+  last step: rd_beats 7135605, wr_beats 1971628, bursts 1447928, rd_hazard 0, ar_wait 0, wr_wait 0, rd_wait 12646, cycles 13076340, rd_occupancy 498252273, rd_latency 69.8
+   PASS
+ALL PASS
+Verified 2 model(s), two hardware runs each. Log: hardware-20261230T145207Z.log

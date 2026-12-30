@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.woff2 binary
+*.log text eol=lf
+*.jsonl text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.patch -whitespace

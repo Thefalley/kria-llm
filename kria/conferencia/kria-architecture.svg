@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="542" viewBox="0 0 1000 542" role="img" aria-labelledby="title description">
+  <title id="title">Local inference from OpenCode to the Kria KV260</title>
+  <desc id="description">OpenCode on the PC connects to the Arm cores over SSH on local Ethernet. Arm and FPGA share 4 GB of DDR4. Arm handles tokenization, embeddings and token selection. The FPGA runs one design at a time. With openTARS, the FPGA runs every transformer layer and scores the vocabulary. With BitNet and a float32 KV cache, four ternary engines run projections and shortlist 256 candidates. Arm handles attention and rescores the shortlist. For each request, the service reads openTARS cycle counters or counts completed DMA output transfers across the four BitNet engines.</desc>
+  <rect width="1000" height="542" rx="14" fill="#0d131d"/>
+
+  <!-- The laptop stays outside the board boundary. -->
+  <g fill="#f3f7fd">
+    <rect x="310" y="21" width="665" height="279" rx="14" fill="#121e2c" stroke="#384c64" stroke-width="1.5"/>
+    <path d="M310 115V186" stroke="#0d131d" stroke-width="2.5"/>
+    <text font-family="Arial, Helvetica, sans-serif" x="332" y="55" font-weight="700" font-size="24">Kria KV260</text>
+    <text font-family="Arial, Helvetica, sans-serif" x="952" y="54" text-anchor="end" fill="#c0cede" font-size="17">One active bitstream at a time</text>
+
+    <g transform="translate(24 76)">
+      <rect width="174" height="117" rx="9" stroke="#68819e" stroke-width="2" fill="#182535"/>
+      <path d="M1 27H173" stroke="#3b5068" stroke-width="1.5"/>
+      <g fill="#89baff">
+        <circle cx="14" cy="14" r="3.3"/>
+        <circle cx="25" cy="14" r="3.3"/>
+        <circle cx="36" cy="14" r="3.3"/>
+      </g>
+      <text font-family="Arial, Helvetica, sans-serif" x="160" y="19" font-size="14" text-anchor="end" fill="#c0cede" font-weight="700">HOST PC</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="87" y="61" font-size="24" font-weight="700" text-anchor="middle">OpenCode</text>
+      <path d="M30 79l7 6-7 6" fill="none" stroke="#83b9ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="47" y="92" font-size="19" font-family="Consolas, monospace" fill="#98c5ff">/models</text>
+      <path d="M144 79v14" stroke="#83b9ff" stroke-width="2.5"/>
+      <path d="M70 117v11m34-11v11M54 129h66" stroke="#68819e" stroke-width="3" stroke-linecap="round"/>
+      <text font-family="Arial, Helvetica, sans-serif" x="87" y="159" text-anchor="middle" font-size="18" fill="#c0cede">Local API</text>
+    </g>
+
+    <!-- Each connection carries traffic in both directions. -->
+    <g fill="none" stroke="#84baff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M206 141H324l-7-5m7 5-7 5"/>
+      <path d="M324 155H206l7-5m-7 5 7 5"/>
+    </g>
+    <text font-family="Arial, Helvetica, sans-serif" x="254" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#99c7ff">SSH</text>
+    <text font-family="Arial, Helvetica, sans-serif" x="254" y="179" text-anchor="middle" font-size="16" fill="#c0cede">Local</text>
+    <text font-family="Arial, Helvetica, sans-serif" x="254" y="199" text-anchor="middle" font-size="16" fill="#c0cede">Ethernet</text>
+
+    <!-- Shared control tasks on the PS. -->
+    <rect x="332" y="74" width="248" height="142" rx="9" fill="#172b42" stroke="#40638d" stroke-width="1.5"/>
+    <g transform="translate(353 98)" fill="none" stroke="#86bdff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect width="27" height="27" rx="4"/>
+      <path d="M6-4v4m7-4v4m8-4v4M6 27v4m7-4v4m8-4v4M-4 6h4m-4 7h4m-4 8h4M27 6h4m-4 7h4m-4 8h4"/>
+      <path fill="#86bdff" stroke="none" d="M6 6h6v6H6zM15 6h6v6h-6zM6 15h6v6H6zM15 15h6v6h-6z"/>
+    </g>
+    <text font-family="Arial, Helvetica, sans-serif" x="398" y="108" font-size="21" font-weight="700">Arm cores</text>
+    <text font-family="Arial, Helvetica, sans-serif" x="398" y="130" font-size="16" fill="#a5ceff">PS · 4 × Cortex-A53</text>
+    <path d="M350 145H562" stroke="#365574"/>
+    <g fill="#dbe7f8" font-size="17">
+      <text font-family="Arial, Helvetica, sans-serif" x="350" y="171">Tokenize, read embeddings</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="350" y="195">Select the next token</text>
+    </g>
+
+    <g fill="none" stroke="#97adca" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M590 139H695l-7-5m7 5-7 5"/>
+      <path d="M695 153H590l7-5m-7 5 7 5"/>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#c0cede">
+      <text font-family="Arial, Helvetica, sans-serif" x="642" y="123" text-anchor="middle">Commands</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="642" y="180" text-anchor="middle">Results</text>
+    </g>
+
+    <!-- Reconfigurable compute on the PL. -->
+    <rect x="705" y="74" width="248" height="142" rx="9" fill="#113336" stroke="#32786f" stroke-width="1.5"/>
+    <g transform="translate(725 98)" fill="none" stroke="#6bdeca" stroke-width="1.6">
+      <path d="M3 3h24v24H3zM15 3v24M3 15h24"/>
+      <path fill="#6bdeca" stroke="none" d="M0 0h6v6H0zM12 0h6v6h-6zM24 0h6v6h-6zM0 12h6v6H0zM12 12h6v6h-6zM24 12h6v6h-6zM0 24h6v6H0zM12 24h6v6h-6zM24 24h6v6h-6z"/>
+    </g>
+    <text font-family="Arial, Helvetica, sans-serif" x="769" y="108" font-size="21" font-weight="700">FPGA fabric</text>
+    <text font-family="Arial, Helvetica, sans-serif" x="769" y="130" font-size="16" fill="#86e4d3">PL · Accelerator</text>
+    <path d="M723 145H935" stroke="#30605d"/>
+    <g fill="#daf5ef" font-size="17">
+      <text font-family="Arial, Helvetica, sans-serif" x="723" y="171">Run matrix projections</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="723" y="195">Return scores to Arm</text>
+    </g>
+
+    <g fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M450 217v24l-4-5m4 5 4-5m8 5v-24l-4 5m4-5 4 5" stroke="#84baff"/>
+      <path d="M823 217v24l-4-5m4 5 4-5m8 5v-24l-4 5m4-5 4 5" stroke="#6bdeca"/>
+    </g>
+    <rect x="332" y="244" width="621" height="39" rx="6" fill="#203044" stroke="#405570"/>
+    <g fill="#556f8c">
+      <path d="M348 255h13v17h-13zM366 255h13v17h-13zM384 255h13v17h-13zM402 255h13v17h-13z"/>
+      <path d="M870 255h13v17h-13zM888 255h13v17h-13zM906 255h13v17h-13zM924 255h13v17h-13z"/>
+    </g>
+    <text font-family="Arial, Helvetica, sans-serif" x="642" y="270" font-size="18" text-anchor="middle" font-weight="700">4 GB shared DDR4</text>
+
+    <!-- Column colours match the processing system and programmable logic above. -->
+    <g font-size="16" font-weight="700">
+      <text font-family="Arial, Helvetica, sans-serif" x="28" y="341" font-weight="700" fill="#beccdf">Active design</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="217" y="341" font-weight="700" fill="#99c7ff">Arm tasks</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="455" y="341" font-weight="700" fill="#79e3ce">FPGA tasks</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="738" y="341" font-weight="700" fill="#beccdf">Per-request measurement</text>
+    </g>
+    <path d="M26 356H974M26 439H974" stroke="#334358" stroke-width="1.4"/>
+    <g font-size="18" fill="#d7e2ee">
+      <text font-family="Arial, Helvetica, sans-serif" x="28" y="389" font-weight="700" fill="#f3f7fd" font-size="21">openTARS</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="28" y="415" font-size="16" fill="#aebed0">Qwen and Gemma</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="217" y="389">Queue FPGA commands</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="217" y="415">Read vocabulary scores</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="455" y="389">Run all transformer layers</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="455" y="415">Score the full vocabulary</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="738" y="389">Read accelerator cycles</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="738" y="415">from hardware registers</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="28" y="475" font-weight="700" fill="#f3f7fd" font-size="21">BitNet</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="28" y="501" font-size="16" fill="#aebed0">F32 KV cache</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="217" y="475">Run attention and RoPE</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="217" y="501">Rescore 256 candidates</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="455" y="475">Run four ternary engines</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="455" y="501">Shortlist 256 candidates</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="738" y="475">Count completed DMA</text>
+      <text font-family="Arial, Helvetica, sans-serif" x="738" y="501">outputs from all engines</text>
+    </g>
+  </g>
+</svg>

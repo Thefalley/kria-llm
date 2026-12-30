@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "kria/qwen3-0.6b",
+  "default_agent": "kria",
+  "share": "disabled",
+  "enabled_providers": [
+    "kria"
+  ],
+  "compaction": {
+    "auto": false
+  },
+  "permission": "deny",
+  "provider": {
+    "kria": {
+      "name": "Kria KV260",
+      "npm": "@ai-sdk/openai-compatible",
+      "env": [
+        "KRIA_API_KEY"
+      ],
+      "options": {
+        "baseURL": "http://127.0.0.1:8260/v1",
+        "timeout": 600000
+      },
+      "models": {
+        "qwen3-0.6b": {
+          "name": "Kria — Qwen3 0.6B",
+          "limit": {
+            "context": 256,
+            "output": 96
+          },
+          "tool_call": false
+        },
+        "qwen3.5-0.8b": {
+          "name": "Kria — Qwen3.5 0.8B",
+          "limit": {
+            "context": 256,
+            "output": 96
+          },
+          "tool_call": false
+        },
+        "gemma-3-270m-it": {
+          "name": "Kria — Gemma 3 270M IT",
+          "limit": { "context": 256, "output": 96 },
+          "tool_call": false
+        },
+        "gemma-3-1b-it": {
+          "name": "Kria — Gemma 3 1B IT",
+          "limit": { "context": 256, "output": 96 },
+          "tool_call": false
+        },
+        "qwen3-0.6b-code": {
+          "name": "Kria — Qwen3 0.6B Code",
+          "limit": { "context": 256, "output": 96 },
+          "tool_call": false
+        },
+        "qwen3-0.6b-1k": {
+          "name": "Kria — Qwen3 0.6B · 1K",
+          "limit": { "context": 1024, "output": 96 },
+          "tool_call": false
+        },
+        "bitnet-2b-4t": {
+          "name": "Kria — Microsoft BitNet b1.58 2B4T",
+          "limit": { "context": 1024, "output": 96 },
+          "tool_call": false
+        },
+        "llama2-7b": {
+          "name": "Kria — Llama 2 7B",
+          "limit": {
+            "context": 1024,
+            "output": 96
+          },
+          "tool_call": false
+        }
+      }
+    }
+  },
+  "autoupdate": false,
+  "agent": {
+    "title": {
+      "disable": true
+    },
+    "summary": {
+      "disable": true
+    },
+    "kria": {
+      "mode": "primary",
+      "description": "Chat local en Kria KV260. Historial con Qwen3 1K. En los demás usa /new.",
+      "prompt": "Answer directly and concisely."
+    }
+  }
+}

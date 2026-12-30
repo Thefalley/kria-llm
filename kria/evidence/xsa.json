@@ -1,0 +1,53 @@
+{
+  "xsa": "deploy/kv260/firmware/tars_kv260.xsa",
+  "xsa_sha256": "a1f9eebc3923c00eef2b49163ef7cd2f411ffc8409e617befa7100dd833a9f8e",
+  "vivado": "2025.2",
+  "mode": "Post-Synthesis",
+  "device": {
+    "BOARD": "xilinx.com:kv260_som:1.4",
+    "PART": "xck26-sfvc784-2LV-c",
+    "ARCH": "zynquplus",
+    "PACKAGE": "sfvc784",
+    "DEVICE": "xck26",
+    "SPEED": "-2LV"
+  },
+  "bit": {
+    "member": "tars_kv260.bit",
+    "sha256": "cc4889145d8f1c45a18a53814327b3caa58ef0bc16ff9a9ba5b38b413741d691",
+    "design": "tars_wrapper;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=2992df98",
+    "date": "2026/11/14",
+    "time": "03:27:52",
+    "header_bytes": 132,
+    "payload_bytes": 7797692,
+    "payload_byteswapped32_sha256": "82915d78669f33bb2a9deb63f53f0d333c1309a707c2882a2b0ad886351985ed"
+  },
+  "firmware": "deploy/kv260/firmware/tars_kv260/tars_kv260.bit.bin",
+  "firmware_sha256": "82915d78669f33bb2a9deb63f53f0d333c1309a707c2882a2b0ad886351985ed",
+  "payload_byteswapped32_matches_firmware": true,
+  "resource_fields": {
+    "used": "sysdef.xml:/Project/USEDRESOURCES",
+    "available": "sysdef.xml:/Project/SYSTEMINFO"
+  },
+  "resources": {
+    "DSP": {
+      "used": 902,
+      "available": 1248,
+      "percent": 72.28
+    },
+    "LUT": {
+      "used": 105634,
+      "available": 117120,
+      "percent": 90.19
+    },
+    "FF": {
+      "used": 59231,
+      "available": 234240,
+      "percent": 25.29
+    },
+    "BRAM": {
+      "used": 121,
+      "available": 144,
+      "percent": 84.03
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "created_ms": 1798642989673,
+    "messages": [
+      {
+        "role": "user",
+        "model": null,
+        "provider": null,
+        "text": "What is 17 plus 26? Give only the number."
+      },
+      {
+        "role": "assistant",
+        "model": "qwen3.5-0.8b",
+        "provider": "kria",
+        "text": "43"
+      }
+    ],
+    "worker_row": 28
+  },
+  {
+    "created_ms": 1798643013005,
+    "messages": [
+      {
+        "role": "user",
+        "model": null,
+        "provider": null,
+        "text": "What is 23 plus 14? Give only the number."
+      },
+      {
+        "role": "assistant",
+        "model": "qwen3-0.6b",
+        "provider": "kria",
+        "text": "23 + 14 = 37"
+      }
+    ],
+    "worker_row": 29
+  }
+]

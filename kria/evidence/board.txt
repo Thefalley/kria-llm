@@ -1,0 +1,11 @@
+KV260
+Linux KV260 6.8.0-1047-xilinx #48-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec 10 13:48:19 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Python 3.12.3
+operating
+a0000000.tars_mini
+PrivateNetwork=yes
+KillSignal=2
+ActiveState=active
+82915d78669f33bb2a9deb63f53f0d333c1309a707c2882a2b0ad886351985ed  tars_kv260.bit.bin
+7d8ed144e8f97dea92c91acb1944bf14aa26eee7b17831ec02340ae29c6b4686  hardware-20261230T145207Z.log
+974f5aac94c1e85b42a1da3a18dca2bc16d1ef7f

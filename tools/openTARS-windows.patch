@@ -1,0 +1,20 @@
+diff --git a/tars_mini/rtlsim.py b/tars_mini/rtlsim.py
+index cd96bdb..2876a23 100644
+--- a/tars_mini/rtlsim.py
++++ b/tars_mini/rtlsim.py
+@@ -5,7 +5,6 @@ parameters, the flags and Verilator's version, so a test run rebuilds only what
+ """
+ from __future__ import annotations
+ 
+-import fcntl
+ import hashlib
+ import os
+ import re
+@@ -104,6 +103,7 @@ def build(top: str, sources: list[Path], params: dict | None = None, extra: list
+     exe = out / f"V{top}"
+     out.mkdir(parents=True, exist_ok=True)
+     with open(out / ".lock", "w") as lk:
++        import fcntl  # Only needed for Verilator builds, not KV260 export on Windows.
+         fcntl.flock(lk, fcntl.LOCK_EX)
+         if exe.exists():
+             return exe

@@ -1,0 +1,67 @@
+[
+  {
+    "model": "gemma-3-1b-it",
+    "name": "Gemma 3 1B IT",
+    "ok": true,
+    "reason": "",
+    "code": "module ctr(input clk, input reset, output reg [7:0] q);\n\n  always @(posedge clk) begin\n    if (reset) q <= 0; else q <= q + 1;\n  end\n\nendmodule",
+    "output": 61,
+    "file": "multi.jsonl",
+    "row": 17,
+    "cycles": 945037635,
+    "answer_sha256": "4f73c248272fe9b12f8c904d6315f279552c723305ec6c1f3ef3886c7d8733e7"
+  },
+  {
+    "model": "qwen3.5-0.8b",
+    "name": "Qwen3.5 0.8B",
+    "ok": true,
+    "reason": "",
+    "code": "module ctr(input clk, input reset, output reg [7:0] q);\nalways @(posedge clk)\nif (reset)\n    q <= 0;\nelse\n    q <= q + 1;\nendmodule",
+    "output": 50,
+    "file": "counter-repeat.jsonl",
+    "row": 1,
+    "cycles": 1485095155,
+    "answer_sha256": "a6bc3add5c053a4f42bdb5cb3a9e71be694cd97c2ff6fe856fb7a786257789ad"
+  },
+  {
+    "model": "gemma-3-270m-it",
+    "name": "Gemma 3 270M IT",
+    "ok": false,
+    "reason": "expected a single always @(posedge clk) block",
+    "code": "module ctr(input clk, input reset, output reg [7:0] q);\n  // Clock signal\n  q = 1;\n  // Reset signal\n  reset = 0;\n  // Output signal\n  output = 1;\nendmodule",
+    "output": 65,
+    "file": "multi.jsonl",
+    "row": 12,
+    "cycles": 330517501,
+    "answer_sha256": "caf95ea0bd5cee612998f4225e6ed00c95b30aba762a545e127137acb2b4814d"
+  },
+  {
+    "model": "qwen3-0.6b-code",
+    "name": "Qwen3 Code",
+    "ok": true,
+    "reason": "",
+    "code": "module ctr(input clk, input reset, output reg [7:0] q); always @(posedge clk) begin if (reset) q <= 0; else q <= q + 1; end endmodule",
+    "output": 44,
+    "file": "multi.jsonl",
+    "row": 22,
+    "cycles": 658632756,
+    "answer_sha256": "fc3ef0659972924984a4ca8d78948add07ff3804d868c73ba46bd6b7478daf06"
+  },
+  {
+    "model": "bitnet-2b-4t",
+    "name": "BitNet 2B",
+    "ok": false,
+    "reason": "unsupported identifier",
+    "code": "module ctr(input clk, input reset, output reg [7:0] q);\n    always @(posedge clk or reset) begin\n        if (reset) q <= 0;\n        else begin\n            q <= q + 1;\n        end\n    end\nendmodule",
+    "output": 64,
+    "file": "bitnet-opencode.jsonl",
+    "row": 3,
+    "dma_s2mm": [
+      12790,
+      12790,
+      12790,
+      12790
+    ],
+    "answer_sha256": "8fca21ae81d7284da78b49de7e5a8911d0a1e744085692da598816c09bcf114e"
+  }
+]

@@ -1,0 +1,21 @@
+# Más contexto para programar desde OpenCode
+
+**Primera prueba recomendada** — Pedir prestado un servidor Linux con una Alveo U280 y probar FlexLLM. Es la opción con binarios públicos mejor documentada de las revisadas. Si necesitamos pasar varios miles de tokens de código, priorizaría una U55C solo después de conseguir el firmware específico de Apex y una demostración en esa tarjeta.
+
+El [perfil actual de OpenCode](../opencode.json) cuenta 256 tokens totales en los perfiles básicos y 1.024 en Qwen3 1K. Con la reserva de 96 para la respuesta quedan 160 y 928 respectivamente para instrucciones, plantilla, historial y pregunta. **Ninguna de las opciones siguientes acredita soporte directo para Qwen Coder ni para edición autónoma con herramientas.** Son resultados de terceros, pendientes de reproducir.
+
+## Opciones por orden de prueba
+
+| Placa y memoria | Qué puede ejecutarse | Qué queda por comprobar |
+|---|---|---|
+| [Alveo U280, XCU280](https://docs.amd.com/r/en-US/ug1314-alveo-u280-reconfig-accel/Card-Features). [8 GB HBM2 a 460 GB/s y 32 GB DDR4 a 38 GB/s](https://docs.amd.com/r/en-US/ds963-u280/Alveo-Product-Details) | [FlexLLM](https://github.com/Crazy-James26/FlexLLM/tree/8fb9bab4f0ffabad1970b81ce34e857e70822ff0) con Llama 3.2 1B Instruct. El [código](https://github.com/Crazy-James26/FlexLLM/blob/8fb9bab4f0ffabad1970b81ce34e857e70822ff0/Modules/config.h#L16-L22) define 1.024 tokens de entrada y 1.024 de generación. | Hay [dos archivos XCLBIN](https://github.com/Crazy-James26/FlexLLM/tree/8fb9bab4f0ffabad1970b81ce34e857e70822ff0/SpinQuant_Llama_32_1B_Ins/run/bitstreams), uno por fase. Verificar los pesos enlazados por separado y que los binarios aceptan esos límites en la plataforma `xilinx_u280_gen3x16_xdma_1_202211_1`. |
+| [Alveo U55C, XCU55C](https://docs.amd.com/r/en-US/ds978-u55c/FPGA-Resource-Information). [16 GB HBM2 a 460 GB/s](https://www.amd.com/en/products/accelerators/alveo/u55c/a-u55c-p00g-pq-g.html) | [Apex Unified Engine](https://github.com/apex-compute/unified-engine/blob/6d6ad0b98015c362ae39c49027bf9babe17366db/models/qwen2.5_omni_7b/README.md) con Qwen2.5-Omni 7B. Hasta 8.192 tokens entre entrada y salida de texto. Publican 15,94 tokens/s con 29 de entrada y 39 de salida. El PC también participa en el cálculo. | Requiere la imagen `0x25511139` ya instalada y DMA no alineado. El [proyecto](https://github.com/apex-compute/unified-engine/blob/6d6ad0b98015c362ae39c49027bf9babe17366db/README.md) advierte contra el actualizador genérico para esta demo. No localicé la imagen exacta para U55C en sus publicaciones. |
+| [Alveo V80, Versal XCV80](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources). [32 GB HBM2e a 820 GB/s](https://www.amd.com/en/products/accelerators/alveo/v80/a-v80-p64g-pq-g.html) | [FlexLLM](https://arxiv.org/pdf/2601.15710#page=7) proyecta el rendimiento de la V80 a partir de síntesis e implementación. | Esperaría a ver binarios y resultados medidos en V80 antes de comprarla para esta charla. |
+
+## Encaje con el equipo
+
+El HP Pavilion Gaming 16 con Windows 10 puede seguir como terminal. Las Alveo requieren un equipo PCIe aparte. Para la U280 comprobaría PCIe Gen3 ×16, alimentación auxiliar y refrigeración según el modelo. FlexLLM pide Ubuntu 20.04 o 22.04, XRT, Vitis 2022.2 y TAPA. Su [programa de demostración](https://github.com/Crazy-James26/FlexLLM/blob/8fb9bab4f0ffabad1970b81ce34e857e70822ff0/SpinQuant_Llama_32_1B_Ins/Makefile#L149-L167) enlaza también con llama.cpp. Habría que adaptar el puente de OpenCode a ese programa y medir el tiempo de cambio entre los dos circuitos.
+
+Si la prioridad es llevar solo el portátil y la placa, [TriXium](https://github.com/enjoy-digital/trixium) documenta chat por Ethernet con Bonsai-2 2B ternario en el [kit Efinix Ti375 C529](https://www.efinixinc.com/docs/ti375c529-devkit-overview-v1.2.pdf), con una ventana de atención de 2.048 tokens. Requiere otro diseño de FPGA y otro modelo.
+
+**Prueba de aceptación propuesta** — Enviar desde OpenCode una función con sus pruebas, con 768 tokens de entrada total y 128 de salida. Medir tiempo hasta el primer texto, tokens/s y ciclos de hardware. Ejecutar las pruebas del código generado en un entorno aislado. Repetir con 4.096 tokens de entrada en la U55C antes de valorar su compra.

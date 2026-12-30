@@ -1,0 +1,6 @@
+{
+  "model": "qwen3-0.6b-1k",
+  "source": "multi.jsonl, context",
+  "error": "Context limit 1024: 1008 prompt tokens including chat template + 17 requested tokens",
+  "output_limit": 17
+}

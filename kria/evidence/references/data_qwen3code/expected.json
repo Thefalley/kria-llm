@@ -1,0 +1,331 @@
+[
+ {
+  "name": "plain",
+  "text": "The capital of France is",
+  "chat": false,
+  "new": 8,
+  "prompt_ids": [
+   785,
+   6722,
+   315,
+   9625,
+   374
+  ],
+  "generated": [
+   12095,
+   13,
+   576,
+   6722,
+   315,
+   5616,
+   374,
+   26549
+  ],
+  "output": " Paris. The capital of China is Beijing",
+  "steps": [
+   {
+    "pos": 0,
+    "token": 785,
+    "argmax": 12,
+    "sha256": "68ec4afc1af81d8ee01eacfbd24ca566d5af62a2941ebd759bc10f3c60c5ea58"
+   },
+   {
+    "pos": 1,
+    "token": 6722,
+    "argmax": 315,
+    "sha256": "a3afe64d29e5265e9d53e147baf48714e3a5cb9240c737d43072cf2ecb90fe39"
+   },
+   {
+    "pos": 2,
+    "token": 315,
+    "argmax": 279,
+    "sha256": "b48fd152b5bc5c7214d03d15635995b5cd6735e4e4db985b06644931ba520451"
+   },
+   {
+    "pos": 3,
+    "token": 9625,
+    "argmax": 374,
+    "sha256": "f77f1dced7c2c57395bbe6e930632a10c0f1dbbc7ab7b6421d8d22b3d96c8cdd"
+   },
+   {
+    "pos": 4,
+    "token": 374,
+    "argmax": 12095,
+    "sha256": "92ee6a2881c60199e2da5918c25d6d60661b2ad35c78e71ad292207348b576cd"
+   },
+   {
+    "pos": 5,
+    "token": 12095,
+    "argmax": 13,
+    "sha256": "edf82a96ee6a6a8e10d775bbef47c57ca6387cc5b4205c85f8422603c768479c"
+   },
+   {
+    "pos": 6,
+    "token": 13,
+    "argmax": 576,
+    "sha256": "3f887f4a3360560f498ddd972a322a231778cbe5254d572b159291c739802b02"
+   },
+   {
+    "pos": 7,
+    "token": 576,
+    "argmax": 6722,
+    "sha256": "41c1a8940d7fcaf122a3f0456567c31eb28063e0b4d4217f2644ee861aae1a8c"
+   },
+   {
+    "pos": 8,
+    "token": 6722,
+    "argmax": 315,
+    "sha256": "e087a6bd7ef078f5fc12b35715443187340a8d1ce524faaf003c0bce7a9f6130"
+   },
+   {
+    "pos": 9,
+    "token": 315,
+    "argmax": 5616,
+    "sha256": "2b9b2e3f1897dfbb8c39bb8cbaea26fd9b35c7a8e97247f7f00781b1bd59c214"
+   },
+   {
+    "pos": 10,
+    "token": 5616,
+    "argmax": 374,
+    "sha256": "d931debe051dc7a8ed1a30664b9f8684221315b438c4e1eaf99f2fb093e806cc"
+   },
+   {
+    "pos": 11,
+    "token": 374,
+    "argmax": 26549,
+    "sha256": "f6ae9e0d2c67c502f9cad1624f8688433a8f3392329e8b996cc3164d0bdae823"
+   }
+  ]
+ },
+ {
+  "name": "chat",
+  "text": "Write one sentence about the Great Wall.",
+  "chat": true,
+  "new": 12,
+  "prompt_ids": [
+   151644,
+   872,
+   198,
+   7985,
+   825,
+   11652,
+   911,
+   279,
+   8513,
+   9736,
+   13,
+   151645,
+   198,
+   151644,
+   77091,
+   198,
+   151667,
+   271,
+   151668,
+   271
+  ],
+  "generated": [
+   785,
+   8513,
+   9736,
+   315,
+   5616,
+   11,
+   41849,
+   916,
+   220,
+   16,
+   18,
+   11
+  ],
+  "output": "The Great Wall of China, stretching over 13,",
+  "steps": [
+   {
+    "pos": 0,
+    "token": 151644,
+    "argmax": 12,
+    "sha256": "f354488b189e8a31252e71aaac8bae9d01e1eb8085cb896146a9a7a8475e5eed"
+   },
+   {
+    "pos": 1,
+    "token": 872,
+    "argmax": 271,
+    "sha256": "8dd8fc681ff14a72b41ed3b57005bcd547dd468cb315c4a73464538a9f02c69c"
+   },
+   {
+    "pos": 2,
+    "token": 198,
+    "argmax": 785,
+    "sha256": "5ce4a3361b564a1cb18ba20d2c9e4d832b989497c1741a27dcc4b4752452538b"
+   },
+   {
+    "pos": 3,
+    "token": 7985,
+    "argmax": 264,
+    "sha256": "59a078735062c1608f3a96bffe6ceabe6c7b0a2a42a16e0ef6bda14301f4eb0d"
+   },
+   {
+    "pos": 4,
+    "token": 825,
+    "argmax": 1555,
+    "sha256": "73275e9286ce66fb3e1f7a681d511926675962db6bb432391a4a9b61a99ec033"
+   },
+   {
+    "pos": 5,
+    "token": 11652,
+    "argmax": 429,
+    "sha256": "ae7fac380503a3fe8ddc203af7c9e82dad94f0d251dda792ae8bb3b02ef2bca0"
+   },
+   {
+    "pos": 6,
+    "token": 911,
+    "argmax": 279,
+    "sha256": "974c4616f97683b4bb6366ac68ca21c7e1552c907e9f61dabd1bd20a9e271c07"
+   },
+   {
+    "pos": 7,
+    "token": 279,
+    "argmax": 12650,
+    "sha256": "318d87c552a17ac0453d8f6123222f6bba1b6dbebbeedb5034984e97b398e860"
+   },
+   {
+    "pos": 8,
+    "token": 8513,
+    "argmax": 479,
+    "sha256": "0edb9f369c6be81ff89dc5f4889a367092fdc7bf1418d5e49a2281f5568f38bd"
+   },
+   {
+    "pos": 9,
+    "token": 9736,
+    "argmax": 315,
+    "sha256": "c9da10b5d63fe11cdba9056af01b0fadeb0586dfeecafcdfb3b2129c586e1049"
+   },
+   {
+    "pos": 10,
+    "token": 13,
+    "argmax": 4710,
+    "sha256": "2482787f37e62916cee69cc792a739f52946d16e9b22af03c29d5a1bbe9897be"
+   },
+   {
+    "pos": 11,
+    "token": 151645,
+    "argmax": 198,
+    "sha256": "f2f1d2f6ee4eff700a56840757c3ed79f3f856c992853dba47b64547b4b72978"
+   },
+   {
+    "pos": 12,
+    "token": 198,
+    "argmax": 785,
+    "sha256": "ea734b43ac22b128a4d3a5c738a6e7d574221dbc930b018a27d8a1755c0df0ca"
+   },
+   {
+    "pos": 13,
+    "token": 151644,
+    "argmax": 271,
+    "sha256": "e937c2ccb82c2efe5de4a6b552d26ae431370033593ac0b6430c3743b9d0dbeb"
+   },
+   {
+    "pos": 14,
+    "token": 77091,
+    "argmax": 151667,
+    "sha256": "c35df69bbfddea6f5d7821a3d0a7acbfe7b90549452b5b2afc73621154e5f651"
+   },
+   {
+    "pos": 15,
+    "token": 198,
+    "argmax": 151667,
+    "sha256": "cad0e01f878cc3e2d8df4f2ea5f63dca17764dd4fb627e4b62d6fa93654e6196"
+   },
+   {
+    "pos": 16,
+    "token": 151667,
+    "argmax": 271,
+    "sha256": "a89620e464f294af5e31a2713f09327dcc2105280ea0e30ea1887ef9ae0f13e2"
+   },
+   {
+    "pos": 17,
+    "token": 271,
+    "argmax": 151668,
+    "sha256": "0866d4b6481ccc1b64cc9472ae46eb1776d951ad340dd1d86aea756b38b9b0e9"
+   },
+   {
+    "pos": 18,
+    "token": 151668,
+    "argmax": 271,
+    "sha256": "ac9aaf214e0adbb80a19a0a76c6fd44909f00e59b7a55736c22cdb549af55c82"
+   },
+   {
+    "pos": 19,
+    "token": 271,
+    "argmax": 785,
+    "sha256": "0766515ef625fba320ea133f08e6595248b0fc6e8c3c545465dbc97eec71c0c3"
+   },
+   {
+    "pos": 20,
+    "token": 785,
+    "argmax": 8513,
+    "sha256": "8f6b17a91ef7b8f13cb3ec0f00e48f49f12f5123e8a8b378f49852a861081cc0"
+   },
+   {
+    "pos": 21,
+    "token": 8513,
+    "argmax": 9736,
+    "sha256": "75bcd2dd2794f37c9985b50782b1abf4ac2cabc652b84787ab3e727c3f468a9f"
+   },
+   {
+    "pos": 22,
+    "token": 9736,
+    "argmax": 315,
+    "sha256": "634822688fc00109938ee20559a7e57dc24d98758748b19a32edb53610aac0ea"
+   },
+   {
+    "pos": 23,
+    "token": 315,
+    "argmax": 5616,
+    "sha256": "a581a4e1b29f995c5638b2bfd0059a432afe8e30663d32e2183b704d39438e0c"
+   },
+   {
+    "pos": 24,
+    "token": 5616,
+    "argmax": 11,
+    "sha256": "8740941ea4f0aebbd2105f0d9d652e7176850adb0d6453cf19aec22e3f79fecd"
+   },
+   {
+    "pos": 25,
+    "token": 11,
+    "argmax": 41849,
+    "sha256": "e9243eada805888018b1a13118fc906f4a0d3f0aad763d9d703be7fccf789916"
+   },
+   {
+    "pos": 26,
+    "token": 41849,
+    "argmax": 916,
+    "sha256": "d98b3b37466d06d9a6d004649ad5f497467cc157863cff2dbc34e314eb4dc760"
+   },
+   {
+    "pos": 27,
+    "token": 916,
+    "argmax": 220,
+    "sha256": "277e977007017904d58d7a681b301cb5f41c3bdf353f1dfb8c4ef30ac319be5f"
+   },
+   {
+    "pos": 28,
+    "token": 220,
+    "argmax": 16,
+    "sha256": "4f5ac5279959c462e1f0e24331ea1c5bf36515cd740884bfabe467b664c6f530"
+   },
+   {
+    "pos": 29,
+    "token": 16,
+    "argmax": 18,
+    "sha256": "f4f9677087dc8a45d4f82b3cc2800accfd1ea13d2acb94544876a2d1223387a9"
+   },
+   {
+    "pos": 30,
+    "token": 18,
+    "argmax": 11,
+    "sha256": "530be430cab5d37e8c5cce870f87c284f94c10376ffcec98be21a7ff26485967"
+   }
+  ]
+ }
+]

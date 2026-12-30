@@ -1,0 +1,107 @@
+section#monitor.active h1 { font-size:clamp(23px, 2.2vw, 28px); line-height:1.15; font-weight:600; letter-spacing:-.03em; margin:0 }
+#monitor #live {
+  --lv-blue: #68aaff;
+  --lv-muted: #b5b7bf;
+  --lv-line: #34343b;
+  --lv-surface: #131217;
+  --lv-status: var(--lv-muted);
+  color: #fff;
+  background: var(--bg, #171719);
+  display: grid;
+  height: 61vh;
+  min-width: 0;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.03fr);
+  gap: 1.55vh;
+  font-size: max(13px, calc(1.13 * var(--s, 1vw)));
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+#monitor #live[data-state=live] { --lv-status: var(--lv-blue) }
+#monitor #live:is([data-state=lost], [data-state=stale], [data-state=file]) { --lv-status: #f0bf78 }
+#live .lv-strip, #live .lv-state, #live .lv-title, #live .lv-caption,
+#live .lv-frequencies > div { display: flex; align-items: center }
+#live .lv-strip { gap: 1.6em; color: var(--lv-muted) }
+#live .lv-state { gap: .55em; color: var(--lv-status); font-weight: 650 }
+#live .lv-state::before { content: ""; height: .62em; aspect-ratio: 1; background: currentColor; border-radius: 50% }
+#live .lv-updated { margin-left: auto }
+#live .lv-board {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--lv-surface);
+  border-block: 1px solid var(--lv-line);
+}
+#live .lv-sensor, #live .lv-arm { min-width: 0; padding: 1.7vh 1.45vw }
+#live .lv-sensor { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.1vh }
+#live .lv-title { justify-content: space-between; font-weight: 600 }
+#live .lv-title strong { font-size: 1.75em; line-height: 1; font-weight: 600; white-space: nowrap }
+#live .lv-samples, #live .lv-note { font-size: .94em; font-weight: 450; color: var(--lv-muted) }
+#live .lv-samples { margin-left: 1.1em }
+#live .lv-plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-size: .9em;
+  color: var(--lv-muted);
+}
+#live[data-state=live] .lv-plot, #live[data-state=live] .lv-watts { color: var(--lv-blue) }
+#live[data-state=captured] .lv-plot { color: var(--lv-blue) }
+#live .lv-plot text { fill: var(--lv-muted) }
+#live .lv-grid { stroke: var(--lv-line); fill: none; stroke-dasharray: 3 4 }
+#live .lv-trace { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round }
+#live .lv-arm { display: flex; flex-direction: column; border-left: 1px solid var(--lv-line) }
+#live .lv-meter { height: .56em; background: var(--lv-line); margin: 1.8vh 0 1vh }
+#live .lv-level { width: 0; height: 100%; background: var(--lv-blue) }
+#live .lv-frequencies { display: grid; margin-top: auto; gap: .95vh }
+#live .lv-frequencies > div { justify-content: space-between; color: var(--lv-muted) }
+#live .lv-frequencies span { color: #fff; font-weight: 600 }
+#live .lv-history { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0 }
+#live .lv-caption { font-size: 1.14em; font-weight: 600; justify-content: space-between; margin-block: .45vh 1.2vh }
+#live .lv-caption .lv-note { font-size: .85em }
+#live .lv-rows { display: grid; grid-auto-rows: 25%; color: var(--lv-muted) }
+#live .lv-row {
+  display: grid;
+  grid-template-columns: 14fr 21fr 29fr 22fr 14fr;
+  align-items: center;
+  color: white;
+  font-size: 1.05em;
+  border-bottom: 1px solid var(--lv-line);
+}
+#live .lv-row span:nth-child(n+3) { text-align: right }
+#live .lv-labels { font-size: .94em; padding-bottom: .7vh; color: var(--lv-muted) }
+#live[data-state=live] .lv-rows .lv-row:first-child { color: var(--lv-blue); font-weight: 650 }
+#live:not([data-state=live]) .lv-rows .lv-row { color: var(--lv-muted) }
+@media (max-width: 760px) {
+  #monitor #live { height: auto; grid-template-rows: auto auto auto; font-size: 15px; gap: 18px }
+  #live .lv-strip, #live .lv-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  #live .lv-updated { margin-left: 0 }
+  #live .lv-board { grid-template-columns: 100%; grid-template-rows: 210px auto }
+  #live .lv-sensor, #live .lv-arm { padding: 14px }
+  #live .lv-arm { border-left: 0; border-top: 1px solid var(--lv-line) }
+  #live .lv-samples { display: block; margin: 3px 0 0; font-size: 13px }
+  #live .lv-title strong { font-size: 1.45em }
+  #live .lv-frequencies { margin-top: 18px }
+  #live .lv-plot { font-size: 12px }
+  #live .lv-labels { display: none }
+  #live .lv-rows { grid-auto-rows: auto }
+  #live .lv-history { grid-template-rows: auto auto }
+  #live .lv-row:not(.lv-labels) {
+    grid-template-columns: auto 1fr auto;
+    font-size: clamp(12px, 3.3vw, 15px);
+    gap: .8em .4em;
+    padding-block: 12px;
+  }
+  #live .lv-rows span:first-child { grid-column: 3; grid-row: 1; text-align: right }
+  #live .lv-rows span:nth-child(2) { grid-column: 1 / 3; grid-row: 1; font-weight: 650; font-size: 1.16em }
+  #live .lv-rows span:nth-child(3) { text-align: left }
+  #live .lv-rows span:nth-child(3)::before { content: "Entrada / salida" }
+  #live .lv-rows span:nth-child(4)::before { content: "Ciclos FPGA" }
+  #live .lv-rows span:nth-child(5)::before { content: "Tokens/s" }
+  #live .lv-rows span::before { display: block; color: var(--lv-muted); font-weight: 450; margin-bottom: .3em }
+}
