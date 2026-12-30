@@ -10,7 +10,7 @@ In the video, Qwen3 0.6B answers **255**. The first word appears **2.7 s** after
 
 Run a text model from OpenCode over a local Ethernet connection, then check whether the FPGA took part in the response. This project connects two existing FPGA accelerators to the same client and records hardware activity, latency and module power for each request.
 
-**[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Portable slides in Spanish](Kria-KV260-v1.2.html)**
+**[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Download the Spanish slides with offline video](https://raw.githubusercontent.com/Thefalley/kria-llm/main/Kria-KV260-v1.3.html)**
 
 ## Select the FPGA model in OpenCode
 

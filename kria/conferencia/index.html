@@ -15,6 +15,20 @@
 <aside>Abre con la placa en la mano. Pregunta al público qué parte cree que ejecutará el modelo. Enseña el enlace Ethernet. El ensayo aisló la red del motor de inferencia. Solo afirma que el PC está desconectado si lo has comprobado en el escenario.
 Diagrama y datos del proyecto en https://github.com/Thefalley/kria-llm</aside>
 </section>
+<section id="video" data-title="Vídeo de la KV260">
+<div class="film">
+<div class="film-head"><h2>Qwen3 0.6B en la Kria KV260</h2>
+<a href="https://youtu.be/W5XRXRKuuD4" target="_blank" rel="noopener noreferrer">Ver en YouTube</a></div>
+<video id="toma" controls playsinline preload="metadata" poster="opencode.jpg" data-movie="opencode.mp4" aria-label="Sesión grabada de OpenCode con Qwen3 0.6B en la KV260">
+Tu navegador no puede reproducir esta grabación. Usa el enlace a YouTube.
+</video>
+<div class="film-foot"><span>Grabación de 52 s</span><a href="https://github.com/Thefalley/kria-llm/blob/main/docs/opencode/video-request.json" target="_blank" rel="noopener noreferrer">Mediciones de la consulta</a></div>
+</div>
+<aside>Pregunta al público cuál es el mayor valor sin signo que cabe en 8 bits. Reproduce el vídeo local y observa el consumo del módulo K26 a partir del segundo 16. Al llegar al segundo 26, distingue el procesador Arm (PS) de la lógica programable (PL).
+La sesión de OpenCode conserva el tiempo real de respuesta. La primera palabra apareció a los 2,7 s y OpenCode indicó 3,9 s. El acelerador registró 232.264.072 ciclos. Las 337 muestras incluyen el periodo previo a la pregunta. La lectura del módulo excluye la placa portadora y el portátil.
+Vídeo https://youtu.be/W5XRXRKuuD4
+Registro https://github.com/Thefalley/kria-llm/blob/main/docs/opencode/video-request.json</aside>
+</section>
 <section id="demo" data-title="OpenCode">
 <h2>Dos preguntas a los Qwen de la Kria</h2>
 <p class="lead">El selector de OpenCode cambia los pesos que usa la KV260. El circuito de la FPGA se mantiene.</p>

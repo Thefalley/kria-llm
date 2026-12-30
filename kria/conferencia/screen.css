@@ -141,4 +141,21 @@ dialog button:hover{color:var(--hi)}
 #rtlModels button:after{display:none}
 #rtlCode{font-size:max(12px,calc(1.26 * var(--s)));line-height:1.35;padding:calc(1.4 * var(--s));overflow:auto;max-height:calc(19.2 * var(--s))}
 #rtlEvidence{color:var(--hi);font-size:max(15px,calc(1.42 * var(--s)))}
+/* The 16:9 player and the two captions fit between the navigation bars. */
+#video .film{width:min(100%,calc((100dvh - 7rem - 9 * var(--s)) * 16 / 9));margin:auto;min-width:0}
+#video .film-head,#video .film-foot{display:flex;justify-content:space-between;align-items:center;gap:1em}
+#video .film-head{margin-bottom:calc(1.25 * var(--s))}
+#video .film-foot{margin-top:calc(.95 * var(--s));color:var(--soft)}
+#video .film :is(h1,h2){font-size:calc(2.85 * var(--s))}
+#video .film a,#video .film span{font-size:max(15px,calc(1.35 * var(--s)))}
+#video .film a{color:var(--hi);text-underline-offset:.2em}
+#video .film a:hover{color:white}
+#toma{display:block;width:100%;aspect-ratio:16/9;background:#0a1018}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #video .film{width:100%}
+ #video .film-head,#video .film-foot{flex-wrap:wrap;gap:.45rem}
+ #video .film-head{margin-bottom:1rem}
+ #video .film-foot{margin-top:1rem}
+ #video .film :is(h1,h2){font-size:26px}
+}
 @media print{body{display:block}header,footer,dialog{display:none}section,section.active{display:flex;flex-direction:column;justify-content:center;gap:2vw;page-break-after:always;height:100vh;print-color-adjust:exact}section#monitor{display:none} @page{size:landscape;margin:0}}

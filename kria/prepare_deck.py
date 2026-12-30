@@ -11,7 +11,7 @@ from .review_bitnet import review as review_bitnet
 
 HERE = Path(__file__).parent
 FILES = HERE / "evidence"
-VERSION = "1.2"
+VERSION = "1.3"
 ADDED = {"gemma-3-270m-it": "Gemma 3 270M IT", "gemma-3-1b-it": "Gemma 3 1B IT",
          "qwen3-0.6b-code": "Qwen3 0.6B Code", "qwen3-0.6b-1k": "Qwen3 0.6B · 1K"}
 
@@ -104,6 +104,8 @@ def snapshot(folder, target):
         html = html.replace(f'<link rel="stylesheet" href="{css}">', "<style>" + text(css) + "</style>")
     html = html.replace("url(public.woff2)", "url(" + inline("public.woff2", "font/woff2") + ")")
     html = html.replace('src="kria-architecture.svg"', 'src="' + inline("kria-architecture.svg", "image/svg+xml") + '"')
+    html = html.replace('poster="opencode.jpg"', 'poster="' + inline("opencode.jpg", "image/jpeg") + '"')
+    html = html.replace('data-movie="opencode.mp4"', 'src="' + inline("opencode.mp4", "video/mp4") + '"')
     html = html.replace("Actividad de la Kria en directo", "Actividad registrada en la Kria")
     html = html.replace("Ver el monitor (M)", "Ver la captura (M)")
     version = re.search(r"-v([0-9.]+)$", target.stem)

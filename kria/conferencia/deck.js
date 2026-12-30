@@ -86,12 +86,25 @@ const peak=Math.ceil(Math.max(...models.flatMap(m=>[m.arm,m.decode_tps]))/5)*5;
 el("cpuChart").innerHTML=models.map(m=>'<div><h3>'+m.name+'</h3>'+[["ARM con FPGA",m.decode_tps],["Solo ARM",m.arm]].map(([label,val],i)=>'<div class="statline">'+label+'<strong>'+fmt(val)+' tokens/s</strong></div>'+track(100*val/peak,!i)).join("")+'<small>Medianas de 5 y '+m.arm_runs+' pruebas de 64 pasos. Relación de velocidades de '+fmt(m.ratio)+'×.</small></div>').join("");
 el("occupancy").innerHTML=models.map(m=>'<div><h3>'+m.name+'</h3><strong>'+fmt(m.pl_busy_pct)+' %</strong>'+track(m.pl_busy_pct)+'<small>'+fmt(m.pl_s,3)+' s de actividad en '+fmt(m.engine_s,3)+' s de motor</small><small>'+fmt(m.cycles,0)+' ciclos de FPGA por petición</small></div>').join("");
 const all=[...document.querySelectorAll("main>section")];
-const brief=["portada","demo","familias","sistema","contexto","recursos","rendimiento","nuevos","monitor","codigo","verilog","limites"];
+const brief=["portada","video","demo","familias","sistema","contexto","recursos","rendimiento","nuevos","monitor","codigo","verilog","limites"];
 let quick=location.search.includes("breve"), sequence, index;
 const dlg=el("fly");
+const movie=el("toma");
+// The loopback monitor serves whole files, so give the player a seekable local blob.
+// Portable snapshots already carry the full MP4 as a data URL.
+if(movie.dataset.movie){
+ const src=movie.dataset.movie;
+ if(location.protocol==="file:") movie.src=src;
+ else fetch(src).then(response=>{
+  if(!response.ok)throw new Error("Vídeo no disponible");
+  return response.blob();
+ }).then(data=>{movie.src=URL.createObjectURL(data);})
+   .catch(()=>{movie.src=src;});
+}
 function show(i){
  index=Math.min(sequence.length-1,Math.max(0,i));
  const chosen=sequence[index];
+ if(chosen.id!=="video" && !movie.paused)movie.pause();
  all.forEach(s=>{
   s.classList.toggle("active",s===chosen);
   const heading=s.querySelector("h1,h2");
@@ -147,7 +160,7 @@ el("prev").onclick=()=>show(index-1);el("next").onclick=()=>show(index+1);
 el("goLive").onclick=()=>show(sequence.findIndex(s=>s.id==="monitor"));
 el("fs").onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
 document.addEventListener("keydown",e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||dlg.open||e.target.tagName==="INPUT")return;
+ if(e.ctrlKey||e.altKey||e.metaKey||dlg.open||e.target.matches("input,video"))return;
  if(e.key===" "&&e.target.tagName==="BUTTON")return;
  const actions={arrowright:"next",pagedown:"next"," ":"next",arrowleft:"prev",pageup:"prev",n:"notesBtn",m:"goLive",i:"tocBtn",f:"fs"};
  const key=e.key.toLowerCase();

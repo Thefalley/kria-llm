@@ -8,7 +8,7 @@ Queremos que el público elija un modelo en `/models`, escriba una pregunta y ve
 
 **Objetivo pendiente** · Conseguir que la lógica programable reciba los tokens de entrada y genere la secuencia completa sin cálculos del modelo en el ARM. Hoy seguimos usando el procesador. La sección [Siguiente diseño](#siguiente-diseño) define cómo demostrar el cambio.
 
-[Presentación portátil 1.2](Kria-KV260-v1.2.html) · [Guía de operación](kria/README.md) · [Candidatos para la KV260](kria/evidence/OTROS-MODELOS.md)
+[Vídeo de OpenCode en la KV260](https://youtu.be/W5XRXRKuuD4) · [Presentación portátil 1.3](Kria-KV260-v1.3.html) · [Guía de operación](kria/README.md) · [Candidatos para la KV260](kria/evidence/OTROS-MODELOS.md)
 
 ## Arquitectura
 
