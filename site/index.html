@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un LLM local en la Kria KV260 · Pablo Mendoza Eguiguren</title>
+  <meta name="description" content="Presentación, vídeo de OpenCode y mediciones de Qwen, Gemma y BitNet en la FPGA de la Kria KV260.">
+  <meta property="og:title" content="Un LLM local en la Kria KV260">
+  <meta property="og:description" content="Sigue una consulta de OpenCode hasta la FPGA y revisa los tiempos y la potencia del módulo K26.">
+  <meta property="og:image" content="https://fpga-conference.txokofoto.com/kria.jpg">
+  <link rel="icon" href="/chip.svg" type="image/svg+xml">
+  <link rel="preload" href="/slides/public.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/chip.svg" alt="" width="34" height="34">FPGA Conference</a>
+  <nav aria-label="Secciones">
+    <a href="#charla">Diapositivas</a>
+    <a href="#datos">Mediciones</a>
+    <a href="#archivo">Versiones</a>
+    <a class="git" href="https://github.com/Thefalley/kria-llm">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <p class="edition">Pablo Mendoza Eguiguren <span> / </span> v{{version}}</p>
+      <h1>Un LLM local<br>en la <em>Kria KV260</em></h1>
+      <p class="intro">¿Qué parte de la respuesta calcula la FPGA? Seguimos una consulta desde OpenCode y medimos el rendimiento de Qwen, Gemma y BitNet en la placa.</p>
+      <div class="start">
+        <a class="primary" href="/slides/?tecnica#portada">Ver presentación <span aria-hidden="true">→</span></a>
+        <a class="brief" href="/slides/?breve#portada">Versión breve</a>
+      </div>
+    </div>
+    <figure>
+      <a class="cover" href="/slides/?tecnica#video" aria-label="Abrir la demo de OpenCode de 52 segundos">
+        <img src="/kria.jpg" alt="Ilustración del portátil con el selector de OpenCode y la Kria KV260 conectada por Ethernet" width="1536" height="1024" fetchpriority="high">
+        <span class="play"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M3 1L15 8L3 15Z"/></svg> Ver demo <b>0:52</b></span>
+      </a>
+      <figcaption>Qwen3 0.6B en OpenCode <a href="https://youtu.be/W5XRXRKuuD4">YouTube ↗</a></figcaption>
+    </figure>
+  </div>
+  <section id="charla">
+    <div>
+      <h2>La charla</h2>
+      <p>{{total}} diapositivas en la versión técnica y {{brief}} en la breve.</p>
+      <a class="download" href="/Kria-KV260-v{{version}}.html" download="Kria-KV260-v{{version}}.html">↓ Descargar para ver sin Internet</a>
+      <small>HTML con vídeo incluido · {{size}} MB</small>
+    </div>
+    <div class="chapters">{{chapters}}</div>
+  </section>
+  <section id="datos">
+    <div>
+      <h2>Mediciones</h2>
+      <p>Medianas de {{trials}} consultas en siete perfiles con los pesos ya cargados. La velocidad se mide después del primer token. La potencia corresponde al módulo K26.</p>
+      <a class="download" href="/Mediciones-Kria.csv" download>↓ Descargar las mediciones en CSV</a>
+    </div>
+    <div>
+      <table>
+       <caption>Resultados de inferencia en la KV260</caption>
+       <thead><tr><th scope="col">Perfil</th><th scope="col">Tokens/s</th><th scope="col">Primer texto</th><th scope="col">Potencia</th></tr></thead>
+       <tbody>{{rows}}</tbody>
+      </table>
+      <small>Los modelos generaron respuestas de distinta longitud. <a href="/slides/?tecnica#rendimiento">Ver el método →</a></small>
+    </div>
+  </section>
+  <section id="archivo">
+    <div>
+      <h2>Versiones</h2>
+      <p>Las diapositivas y sus datos se conservan en el repositorio del proyecto.</p>
+    </div>
+    <div class="releases">{{releases}}</div>
+  </section>
+</main>
+<footer><span>Pablo Mendoza Eguiguren</span><a href="https://github.com/Thefalley/kria-llm">Thefalley / kria-llm ↗</a></footer>
+</body>
+</html>

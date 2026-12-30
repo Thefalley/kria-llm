@@ -11,7 +11,7 @@ from .review_bitnet import review as review_bitnet
 
 HERE = Path(__file__).parent
 FILES = HERE / "evidence"
-VERSION = "1.3"
+VERSION = "1.4"
 ADDED = {"gemma-3-270m-it": "Gemma 3 270M IT", "gemma-3-1b-it": "Gemma 3 1B IT",
          "qwen3-0.6b-code": "Qwen3 0.6B Code", "qwen3-0.6b-1k": "Qwen3 0.6B · 1K"}
 

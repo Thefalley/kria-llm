@@ -22,7 +22,7 @@ Diagrama y datos del proyecto en https://github.com/Thefalley/kria-llm</aside>
 <video id="toma" controls playsinline preload="metadata" poster="opencode.jpg" data-movie="opencode.mp4" aria-label="Sesión grabada de OpenCode con Qwen3 0.6B en la KV260">
 Tu navegador no puede reproducir esta grabación. Usa el enlace a YouTube.
 </video>
-<div class="film-foot"><span>Grabación de 52 s</span><a href="https://github.com/Thefalley/kria-llm/blob/main/docs/opencode/video-request.json" target="_blank" rel="noopener noreferrer">Mediciones de la consulta</a></div>
+<div class="film-foot"><span>52 s · Teclas automatizadas y tiempos de respuesta reales</span><a href="https://github.com/Thefalley/kria-llm/blob/main/docs/opencode/video-request.json" target="_blank" rel="noopener noreferrer">Mediciones de la consulta</a></div>
 </div>
 <aside>Pregunta al público cuál es el mayor valor sin signo que cabe en 8 bits. Reproduce el vídeo local y observa el consumo del módulo K26 a partir del segundo 16. Al llegar al segundo 26, distingue el procesador Arm (PS) de la lógica programable (PL).
 La sesión de OpenCode conserva el tiempo real de respuesta. La primera palabra apareció a los 2,7 s y OpenCode indicó 3,9 s. El acelerador registró 232.264.072 ciclos. Las 337 muestras incluyen el periodo previo a la pregunta. La lectura del módulo excluye la placa portadora y el portátil.
@@ -30,14 +30,13 @@ Vídeo https://youtu.be/W5XRXRKuuD4
 Registro https://github.com/Thefalley/kria-llm/blob/main/docs/opencode/video-request.json</aside>
 </section>
 <section id="demo" data-title="OpenCode">
-<h2>Dos preguntas a los Qwen de la Kria</h2>
-<p class="lead">El selector de OpenCode cambia los pesos que usa la KV260. El circuito de la FPGA se mantiene.</p>
+<h2>¿Cuál es el valor máximo de 8 bits sin signo?</h2>
+<p class="lead">Hicimos dos consultas a Qwen3 0.6B desde OpenCode. Solo cambiamos la instrucción de formato.</p>
 <div class="qa">
-<div><h3>Qwen3.5 0.8B</h3><p lang="en">What is 17 plus 26? Give only the number.</p><strong>43</strong><small>349.797.343 ciclos de FPGA</small></div>
-<div><h3>Qwen3 0.6B</h3><p lang="en">What is 23 plus 14? Give only the number.</p><strong>23 + 14 = 37</strong><small>176.665.264 ciclos de FPGA</small></div></div>
-<p class="source">Sesiones reales de OpenCode 1.19.6 en la KV260, 30 de diciembre de 2026</p>
-<aside>Abre Probar-Kria.cmd. En /models elige un Qwen. Pide dos números al público y escribe una suma nueva. Antes de cambiar usa /new. La respuesta del modelo pequeño incluye la operación aunque le pedimos solo el número. Muestra los contadores junto al texto.
-Fuentes locales en kria/evidence/interactive.json y worker.jsonl, líneas 28 y 29.</aside>
+<div><h3>Con la instrucción del vídeo</h3><p lang="en">What is the largest unsigned value in an 8-bit register? Reply with the number only.</p><strong>255</strong><small>232.264.072 ciclos de FPGA<br>38 tokens de entrada · 16 de salida</small></div>
+<div><h3>Sin esa instrucción</h3><p lang="en">What is the largest unsigned value in an 8-bit register?</p><strong>127</strong><small>239.741.670 ciclos de FPGA<br>32 tokens de entrada · 21 de salida</small></div></div>
+<p class="source">Con 8 bits hay 256 valores, de 0 a 255. La FPGA participó en ambas respuestas. Solo la primera fue correcta.</p>
+<aside>Compara el primer resultado con el segundo. La actividad física no garantiza que el modelo acierte. Los números resumen las respuestas. Los registros completos están en docs/opencode/video-request.json y docs/opencode/short-prompt.json.</aside>
 </section>
 <section id="familias" data-title="Modelos">
 <h2>Seis perfiles de OpenCode con openTARS</h2>
@@ -60,17 +59,17 @@ https://huggingface.co/google/gemma-3-270m-it
 https://huggingface.co/google/gemma-3-1b-it</aside>
 </section>
 <section id="sistema" data-title="Arquitectura">
-<h2>¿Qué hace cada parte del sistema?</h2>
-<p class="lead">El portátil envía texto por Ethernet. La Kria calcula y devuelve la respuesta token a token.</p>
+<h2>¿Qué hacen el Arm y la FPGA en cada paso?</h2>
+<p class="lead">OpenCode envía la pregunta por Ethernet. En la Kria, el procesador (PS) y la lógica programable (PL) generan la respuesta token a token.</p>
 <div class="system">
-<div class="host"><h3>Portátil</h3><b>OpenCode</b><span>Proveedor Kria</span><span>API local en Windows</span></div>
+<div class="host"><h3>Portátil</h3><b>OpenCode</b><span>Proveedor Kria</span><span>API local</span></div>
 <div class="bridge"><strong>SSH</strong><i></i><small>Ethernet</small></div>
 <div class="soc"><h3>Kria K26 <span>Ubuntu 24.04</span></h3>
-<div class="inside"><div><b>ARM Cortex-A53</b><span>Tokeniza el texto y busca los vectores de entrada.</span><span>Elige el siguiente token.</span></div>
+<div class="inside"><div><b>PS · Arm Cortex-A53</b><span>Tokeniza el texto y busca los vectores de entrada.</span><span>Elige el siguiente token.</span></div>
 <div class="bridge"><strong>AXI</strong><i></i></div>
-<div class="pl"><b>FPGA</b><span>TARS-mini ejecuta todas las capas y calcula la puntuación de cada token.</span></div></div>
+<div class="pl"><b>PL · TARS-mini</b><span>Ejecuta todas las capas y puntúa cada token del vocabulario.</span></div></div>
 <div class="ram"><b>DDR4 compartida</b><span>Pesos, estado y colas de instrucciones</span></div></div></div>
-<p class="source">Ubuntu carga el bitstream una vez. Al cambiar de modelo, el servicio sustituye los pesos y las instrucciones en la memoria del acelerador.</p>
+<p class="source">Los seis perfiles de openTARS comparten circuito. Para usar BitNet en la misma Kria hay que cargar otro circuito.</p>
 <aside>Señala primero el portátil. La API compatible con OpenAI escucha solo en localhost. El puente usa SSH por Ethernet hasta un cliente sin privilegios que habla con el servicio kria-demo mediante /run/kria-opencode.sock. El proceso de inferencia tiene una red privada sin salida exterior. Para cambiar el modelo se reutiliza el búfer de 1 GiB en páginas grandes.
 La tarjeta microSD arranca Ubuntu. El gestor de FPGA carga el bitstream TARS-mini y la descripción de hardware. Las imágenes de memoria de 256 posiciones ocupan 663 MiB para Qwen3 y 887 MiB para Qwen3.5. La memoria DDR4 del módulo tiene 4 GB.
 El ARM prepara la cola y consulta los registros de estado. El acelerador lee pesos y activaciones de la memoria DDR. Ambos pueden estar ocupados al mismo tiempo.
@@ -130,23 +129,23 @@ Para comprobar la correspondencia usamos python -m kria.verify_xsa. Bajo kria/ev
 </section>
 <section id="pruebas" data-title="Validación">
 <h2>¿Cómo comprobamos la ejecución de los dos Qwen?</h2>
-<div class="proof"><div><strong>126 de 126</strong><p>Las puntuaciones calculadas por la FPGA coincidieron bit a bit con la referencia numérica en las posiciones de prueba.</p></div>
-<div><h3>Contadores físicos</h3><p>El controlador leyó ciclos de ejecución y tráfico de memoria del acelerador en los cuatro autotests.</p><h3>Prueba de desconexión</h3><p>Al parar el servicio de la Kria, OpenCode devolvió un error. Al reactivarlo, la misma consulta obtuvo respuesta.</p></div></div>
+<div class="proof"><div><strong>126 de 126</strong><p>Las puntuaciones de la FPGA coincidieron bit a bit con la referencia cuantizada en todas las posiciones de prueba.</p></div>
+<div><h3>Contadores físicos</h3><p>El controlador leyó ciclos de ejecución y tráfico de memoria del acelerador en los cuatro autotests.</p><h3>Parada del servicio</h3><p>Al parar el servicio de la Kria, OpenCode devolvió un error. Al reactivarlo, la misma consulta obtuvo respuesta.</p></div></div>
 <p class="source">Cada modelo superó 20 comparaciones con entrada agrupada y 43 token a token. La prueba cubre estos casos concretos.</p>
 <aside>Separa las tres comprobaciones. Los contadores proceden de registros hardware. Las comparaciones miden fidelidad a la referencia cuantizada. La parada del servicio descarta que el cliente tenga una respuesta alternativa en la prueba. Ninguna demuestra por sí sola que toda respuesta vaya a ser correcta.
 Fuentes en hardware-20261230T145207Z.log y RESULTADOS.md, dentro de kria/evidence. El controlador lee R_CYCLO y R_CYCHI al final de cada cola.</aside>
 </section>
 <section id="rendimiento" data-title="Rendimiento">
-<h2>Qwen3 genera 12,59 tokens por segundo</h2>
-<p class="lead">Medimos cinco respuestas de 65 tokens por modelo con los pesos ya cargados. La decodificación abarca los 64 pasos posteriores al primer token.</p>
+<h2>¿Cuánto tarda en responder la Kria?</h2>
+<p class="lead">Qwen3 0.6B alcanzó 12,59 tokens/s en decodificación y 8,72 tokens/s al incluir la preparación de la entrada y el transporte.</p>
 <div id="performance"></div>
-<p class="source">Medianas del ensayo en la KV260. La latencia hasta el primer texto incluye SSH. El sensor mide la potencia del módulo K26.</p>
+<p class="source">Medianas de cinco consultas por modelo ya cargado. Cada respuesta tuvo 65 tokens y 64 pasos de decodificación. Los tiempos de primer texto y petición incluyen SSH.</p>
 <aside>La petición pedía enumerar del 1 al 100, con salida limitada a 65 tokens. Las plantillas produjeron 43 y 44 tokens de entrada. La primera consulta después de cambiar de modelo puede incluir decenas de segundos de carga. El tiempo total se mide en el puente de OpenCode. La potencia excluye la placa portadora y el portátil.
 Fuente local en kria/evidence/benchmark-fpga.jsonl, una carga y cinco repeticiones por modelo. Sensor INA260 U14. https://docs.amd.com/r/en-US/ds986-kv260-starter-kit/Power-and-Electrical</aside>
 </section>
 <section id="nuevos" data-title="Nuevas pruebas">
-<h2>Los nuevos modelos pasan por la misma prueba</h2>
-<p class="lead">Comparamos los resultados de la FPGA con la referencia numérica del PC y enviamos preguntas a la placa desde OpenCode.</p>
+<h2>Cuatro perfiles más en el mismo circuito</h2>
+<p class="lead">Pedimos contar del 1 al 100 con un límite de 65 tokens. Gemma 270M se detuvo en el número 10 tras generar 30 tokens.</p>
 <div id="newResults"><p>Las pruebas físicas están en curso. Los resultados se incorporan después de verificar los contadores de la placa.</p></div>
 <p class="source" id="newMethod">La primera carga lee los pesos de la microSD. El tiempo de decodificación se mide por separado.</p>
 <aside>Para validar cada perfil comprobamos 24 programas en dos modos. El primero agrupa los tokens de entrada. El segundo comprueba cada posición por separado. Una coincidencia bit a bit confirma el cálculo de las puntuaciones. La corrección de la respuesta es otra prueba. Qwen3 1K identificó Madrid, pero contestó Veneto al preguntarle por la capital de Italia. El modelo Code devolvió un programa de Python al pedirle una lista.
@@ -161,10 +160,10 @@ Fuentes en kria/verify_board.py, kria/probe.py y kria/evidence/.</aside>
 Fuentes locales en kria/evidence/arm-qwen3.json, arm-qwen35.json y benchmark-fpga.jsonl. https://github.com/ggml-org/llama.cpp/blob/b13368/tools/llama-bench/README.md</aside>
 </section>
 <section id="tiempo" data-title="Ciclos">
-<h2>El acelerador estuvo ocupado cerca del 99 % del tiempo</h2>
-<p class="lead">Dividimos los ciclos de TARS-mini por la frecuencia del núcleo que indica Linux, 93,75 MHz. Comparamos ese tiempo con el de las llamadas al motor.</p>
+<h2>TARS-mini estuvo activo el 99 % del tiempo del motor</h2>
+<p class="lead">Convertimos los ciclos a segundos con el reloj de 93,75 MHz. El contador incluye las esperas de memoria. El Arm puede trabajar en paralelo.</p>
 <div id="occupancy"></div>
-<p class="source">El contador incluye esperas de memoria. El ARM puede trabajar a la vez. Este porcentaje excluye la carga de pesos, SSH y la interfaz.</p>
+<p class="source">El tiempo del motor abarca la preparación de la entrada y la decodificación. Quedan fuera la carga de pesos, SSH y la interfaz.</p>
 <aside>El denominador es prefill_s más decode_s. El ARM sondea registros durante la ejecución. Los tiempos se solapan y el porcentaje restante no mide el uso de CPU. No equivale al porcentaje de operaciones aritméticas, de DSP activos ni de energía.
 Fuente local en kria/bench_fpga.py y benchmark-fpga.jsonl. En Linux se lee clocking0/set_rate. Definición del contador en rtl/tm_core.sv. https://github.com/cruxopen-labs/openTARS/blob/974f5aac94c1e85b42a1da3a18dca2bc16d1ef7f/rtl/tm_core.sv</aside>
 </section>
@@ -187,11 +186,11 @@ Fuente en kria/evidence/multi.jsonl, prueba python de qwen3-0.6b-code.
 https://huggingface.co/bknyaz/Qwen3-0.6B-Code</aside>
 </section>
 <section id="verilog" data-title="Verilog">
-<h2>¿Qué modelos generan un contador de 8 bits válido?</h2>
-<p class="lead">Todos recibieron la misma cabecera, el flanco de reloj y el caso de reinicio. Selecciona un modelo para ver su respuesta y la comprobación.</p>
+<h2>Tres de cinco contadores pasaron la prueba</h2>
+<p class="lead">Los cinco modelos recibieron la cabecera del contador de 8 bits, el flanco de reloj y parte del reinicio. Elige un modelo para ver su código.</p>
 <div id="rtlModels" role="group" aria-label="Modelo que generó el contador"></div>
 <div class="split"><pre id="rtlCode"></pre><div class="explain"><h3 id="rtlVerdict"></h3><p id="rtlReason"></p><p id="rtlEvidence"></p></div></div>
-<p class="source">La Kria generó el código con el acelerador de la FPGA. Yosys comprobó en el PC los módulos que cumplían el formato del ejercicio.</p>
+<p class="source">La Kria generó el código. En el PC, el filtro rechazó dos respuestas y Yosys verificó las otras tres. El contador nunca se cargó en la FPGA.</p>
 <aside>Para repetir el ejemplo usa Demo-Verilog.cmd --model gemma-3-1b-it o Demo-Verilog.cmd para Qwen3.5. Cada ejecución formula una petición guiada. El contador no se carga en la placa. Los ciclos corresponden a la inferencia.
 La prueba exige un único bloque de reloj, reinicio síncrono a cero e incremento para todos los valores de 8 bits, incluido 255 a 0. No se corrige el código del modelo. El visor omite los delimitadores Markdown de apertura y cierre.
 Fuentes en kria/evidence/verilog.json, counter-repeat.jsonl y multi.jsonl. Comprobación reproducible mediante python -m kria.counter_report.</aside>

@@ -1,5 +1,7 @@
 # Local LLM inference on the Kria KV260
 
+**[Talk and measurements](https://fpga-conference.txokofoto.com/)** · [22 slides in Spanish](https://fpga-conference.txokofoto.com/slides/?tecnica#portada) · [13-slide demo](https://fpga-conference.txokofoto.com/slides/?breve#portada) · [Update the website](site/README.md)
+
 **[▶ Watch the 52-second OpenCode demo on YouTube](https://youtu.be/W5XRXRKuuD4)** · [Jump to the response](https://youtu.be/W5XRXRKuuD4?t=16) · [See the PS and PL on the KV260](https://youtu.be/W5XRXRKuuD4?t=26)
 
 <a href="https://youtu.be/W5XRXRKuuD4"><img src="docs/opencode/video-thumbnail.jpg" width="640" alt="Watch Qwen3 0.6B running on the Kria KV260 in OpenCode. The thumbnail illustrates the laptop and board setup."></a>
@@ -10,7 +12,7 @@ In the video, Qwen3 0.6B answers **255**. The first word appears **2.7 s** after
 
 Run a text model from OpenCode over a local Ethernet connection, then check whether the FPGA took part in the response. This project connects two existing FPGA accelerators to the same client and records hardware activity, latency and module power for each request.
 
-**[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Download the Spanish slides with offline video](https://raw.githubusercontent.com/Thefalley/kria-llm/main/Kria-KV260-v1.3.html)**
+**[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Spanish slides with offline video](Kria-KV260-v1.4.html)**
 
 ## Select the FPGA model in OpenCode
 

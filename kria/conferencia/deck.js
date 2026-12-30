@@ -24,16 +24,16 @@ document.querySelectorAll("[data-status]").forEach(cell=>{
 });
 if(report.comparisons && report.verified.length===4){
  const proof=el("pruebas");
- proof.querySelector("h2").textContent="La FPGA reprodujo la referencia en los seis perfiles";
+ proof.querySelector("h2").textContent="¿Coinciden los seis perfiles con la referencia?";
  proof.querySelector(".proof strong").textContent=report.comparisons+" de "+report.comparisons;
  proof.querySelector(".proof div:nth-child(2) p").textContent="El controlador leyó ciclos de ejecución, lecturas y escrituras de memoria en los 12 ensayos físicos.";
- proof.querySelector(".source").textContent="Cada perfil de Qwen superó 63 comparaciones y cada Gemma, 61. La prueba cubre dos secuencias por perfil.";
- proof.querySelector("aside").textContent+="\nPrueba ampliada en kria/evidence/hardware-20261230T155211Z.log. El ensayo de parada del servicio corresponde al primer paquete de dos Qwen.";
+ proof.querySelector(".source").textContent="Probamos dos secuencias por perfil. La coincidencia numérica verifica el cálculo. La respuesta se comprueba por separado.";
+ if(proof.querySelector("aside"))proof.querySelector("aside").textContent+="\nPrueba ampliada en kria/evidence/hardware-20261230T155211Z.log. El ensayo de parada del servicio corresponde al primer paquete de dos Qwen.";
 }
 if(report.extended?.length){
  el("newResults").innerHTML="<table><thead><tr><th>Perfil de OpenCode</th><th>Entrada / salida</th><th>Ciclos de FPGA</th><th>Decodificación</th><th>Módulo K26</th></tr></thead><tbody>"+
  report.extended.map(r=>"<tr><td>"+r.name+"</td><td>"+r.tokens+" / "+r.output+"</td><td>"+fmt(r.cycles,0)+"</td><td>"+fmt(r.speed)+" tokens/s</td><td>"+fmt(r.watts)+" W</td></tr>").join("")+"</tbody></table>";
- el("newMethod").textContent="Medianas de tres consultas por perfil con los pesos cargados. Pedimos contar hasta 100, con un máximo de 65 tokens. Gemma 270M terminó en 10. La velocidad mide los pasos posteriores al primer token.";
+ el("newMethod").textContent="Medianas de tres consultas por perfil con los pesos cargados. La velocidad mide los pasos posteriores al primer token. El sensor mide la potencia del módulo K26.";
 }
 if(report.boundary){
  const t=report.boundary;
@@ -48,7 +48,7 @@ function chooseRTL(r){
  for(const b of el("rtlModels").children)b.setAttribute("aria-pressed",b.dataset.model===r.model);
  el("rtlCode").textContent=r.code;
  el("rtlCode").scrollTop=0;
- el("rtlVerdict").textContent=r.ok?"Yosys verificó el contador":"El contador no pasó la prueba";
+ el("rtlVerdict").textContent=r.ok?"Yosys verificó el contador":"El filtro rechazó el código antes de Yosys";
  el("rtlReason").textContent=r.ok?"El reinicio pone la cuenta a cero. Cada pulso suma uno y, después de 255, vuelve a cero.":
     (r.reason.includes("single always")?"Falta el bloque que actualiza la cuenta en el flanco de subida del reloj.":"La respuesta no cumplió los requisitos del ejercicio. El registro conserva el motivo del rechazo.");
  if(!r.ok && r.model==="bitnet-2b-4t"){
@@ -86,11 +86,11 @@ const peak=Math.ceil(Math.max(...models.flatMap(m=>[m.arm,m.decode_tps]))/5)*5;
 el("cpuChart").innerHTML=models.map(m=>'<div><h3>'+m.name+'</h3>'+[["ARM con FPGA",m.decode_tps],["Solo ARM",m.arm]].map(([label,val],i)=>'<div class="statline">'+label+'<strong>'+fmt(val)+' tokens/s</strong></div>'+track(100*val/peak,!i)).join("")+'<small>Medianas de 5 y '+m.arm_runs+' pruebas de 64 pasos. Relación de velocidades de '+fmt(m.ratio)+'×.</small></div>').join("");
 el("occupancy").innerHTML=models.map(m=>'<div><h3>'+m.name+'</h3><strong>'+fmt(m.pl_busy_pct)+' %</strong>'+track(m.pl_busy_pct)+'<small>'+fmt(m.pl_s,3)+' s de actividad en '+fmt(m.engine_s,3)+' s de motor</small><small>'+fmt(m.cycles,0)+' ciclos de FPGA por petición</small></div>').join("");
 const all=[...document.querySelectorAll("main>section")];
-const brief=["portada","video","demo","familias","sistema","contexto","recursos","rendimiento","nuevos","monitor","codigo","verilog","limites"];
+const brief=["portada","video","demo","familias","sistema","contexto","pruebas","rendimiento","nuevos","monitor","codigo","verilog","limites"];
 let quick=location.search.includes("breve"), sequence, index;
 const dlg=el("fly");
 const movie=el("toma");
-// The loopback monitor serves whole files, so give the player a seekable local blob.
+// Both the local monitor and the public host may serve whole files without byte ranges.
 // Portable snapshots already carry the full MP4 as a data URL.
 if(movie.dataset.movie){
  const src=movie.dataset.movie;
