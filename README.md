@@ -1,5 +1,13 @@
 # Local LLM inference on the Kria KV260
 
+**[▶ Watch the 52-second OpenCode demo on YouTube](https://youtu.be/W5XRXRKuuD4)** · [Jump to the response](https://youtu.be/W5XRXRKuuD4?t=16) · [See the PS and PL on the KV260](https://youtu.be/W5XRXRKuuD4?t=26)
+
+<a href="https://youtu.be/W5XRXRKuuD4"><img src="docs/opencode/video-thumbnail.jpg" width="640" alt="Watch Qwen3 0.6B running on the Kria KV260 in OpenCode. The thumbnail illustrates the laptop and board setup."></a>
+
+In the video, Qwen3 0.6B answers **255**. The first word appears **2.7 s** after Enter and OpenCode reports **3.9 s** for the turn. The [request log and 337 power samples](docs/opencode/video-request.json) tie the trace to **232,264,072 FPGA cycles**. The terminal replay uses scripted keystrokes and preserves the response timing. The thumbnail is an illustration. The Llama 2 entry in it was not tested in this demo.
+
+## What this project does
+
 Run a text model from OpenCode over a local Ethernet connection, then check whether the FPGA took part in the response. This project connects two existing FPGA accelerators to the same client and records hardware activity, latency and module power for each request.
 
 **[Hardware measurements](kria/evidence/Mediciones-Kria.csv) · [Setup](SETUP.md) · [Informe técnico en español](KRIA-FPGA.md) · [Portable slides in Spanish](Kria-KV260-v1.2.html)**
@@ -10,7 +18,7 @@ With the [board worker and host client](SETUP.md) running, type `/models`, highl
 
 <img src="docs/opencode/models.png" width="660" alt="OpenCode model picker with Kria — Qwen3 0.6B highlighted among six KV260 profiles">
 
-We then asked for the largest unsigned value in an 8-bit register. OpenCode displayed **255** in **4.8 s**. The [board record for this request](docs/opencode/format-hint.json) shows **232,293,049 FPGA cycles**, including prefill and generation.
+The screenshots show a separate run of the same question about an unsigned 8-bit register. OpenCode displayed **255** in **4.8 s**. The [board record for this earlier request](docs/opencode/format-hint.json) shows **232,293,049 FPGA cycles**, including prefill and generation.
 
 ![OpenCode displays the question, Qwen3's answer of 255 and its elapsed time](docs/opencode/answer.png)
 
